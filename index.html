@@ -1,39 +1,94 @@
 <!doctype html>
 <html lang="es">
 <head>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ERNLKQDDM&amp;l=dlaMeasurement"></script>
+<!-- Google Analytics 4: optional analytics, public hostname only -->
 <script>
-  (() => {
-    const queue = window.dlaMeasurement = window.dlaMeasurement || [];
-    function measure() { queue.push(arguments); }
-    measure('js', new Date());
-    measure('config', 'G-7ERNLKQDDM', {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      page_location: window.location.origin + window.location.pathname,
-      page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+(() => {
+  const id = 'G-7ERNLKQDDM';
+  const key = 'dla-analytics-choice-v1';
+  const publicSite = location.hostname === 'dla-portfolio.vercel.app';
+  const queue = window.dlaMeasurement = window.dlaMeasurement || [];
+  function measure() { queue.push(arguments); }
+  let choice = null, started = false;
+  try { choice = localStorage.getItem(key); } catch (_) {}
+  window['ga-disable-' + id] = true;
+  const allowed = new Set(['plan_300','plan_500','google','personalizado','proyecto_150','proyecto_70','branding','produccion','meta_ads','web','edicion','contacto','portafolio','flotante','general']);
+  const goals = {'objetivo-redes':'redes','objetivo-captacion':'captacion','objetivo-web':'web','presencia-google':'google','objetivo-marca':'branding','objetivo-medicion':'medicion'};
+  function start() {
+    if (!publicSite || choice !== 'yes' || started) return;
+    started = true;
+    window['ga-disable-' + id] = false;
+    measure('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    measure('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    measure('js',new Date());
+    measure('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,
+      page_location:location.origin + location.pathname,
+      page_referrer:document.referrer ? new URL(document.referrer).origin : ''});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id + '&l=dlaMeasurement';
+    document.head.appendChild(tag);
+  }
+  function track(name, params) {
+    if (publicSite && started && choice === 'yes') measure('event',name,params || {});
+  }
+  function trackWhatsApp(kind) {
+    const service = allowed.has(kind) ? kind : 'general';
+    track('whatsapp_click',{service_name:service});
+    if (service !== 'general') track('whatsapp_click_' + service);
+  }
+  window.dlaTrackWhatsApp = trackWhatsApp;
+  document.addEventListener('click', event => {
+    const link = event.target?.closest?.('a[href]');
+    if (!link) return;
+    queueMicrotask(() => {
+      if (event.defaultPrevented || link.getAttribute('aria-disabled') === 'true') return;
+      const href = link.getAttribute('href');
+      if (!href) return;
+      const card = link.closest('.goal-card');
+      if (card && goals[card.id]) track('service_interest',{service_name:goals[card.id]});
+      const target = new URL(href,document.baseURI);
+      if (target.protocol === 'mailto:') { track('email_click'); return; }
+      if (!['wa.me','api.whatsapp.com','web.whatsapp.com'].includes(target.hostname)) return;
+      trackWhatsApp(link.dataset.waService || 'general');
     });
-    function trackWhatsApp(kind) {
-      measure('event', 'whatsapp_click');
-      if (kind) measure('event', 'whatsapp_click_' + kind);
+  });
+  function clearAnalyticsCookies() {
+    for (const cookie of document.cookie.split(';')) {
+      const name = cookie.split('=')[0].trim();
+      if (name === '_ga' || name.startsWith('_ga_')) {
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+      }
     }
-
-    document.addEventListener('click', event => {
-      const link = event.target?.closest?.('a[href]');
-      if (!link) return;
-      queueMicrotask(() => {
-        if (event.defaultPrevented || link.getAttribute('aria-disabled') === 'true') return;
-        const href = link.getAttribute('href');
-        if (!href) return;
-        const target = new URL(href, document.baseURI);
-        if (!['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(target.hostname)) return;
-        trackWhatsApp('');
-      });
-    });
-    window.dlaTrackWhatsApp = trackWhatsApp;
-
-  })();
+  }
+  function configure() {
+    const panel = document.getElementById('preferencias-analitica');
+    const settings = document.getElementById('analytics-settings');
+    if (!panel || !settings) return;
+    function show() { panel.hidden = false; }
+    function choose(value) {
+      const wasStarted = started;
+      choice = value;
+      let saved = false;
+      try { localStorage.setItem(key,value); saved = true; } catch (_) {}
+      panel.hidden = true;
+      if (value === 'yes') start();
+      else {
+        window['ga-disable-' + id] = true;
+        clearAnalyticsCookies();
+        if (wasStarted && saved) location.reload();
+      }
+    }
+    settings.addEventListener('click',e=>{e.preventDefault();show();panel.querySelector('button')?.focus();});
+    panel.querySelector('[data-analytics="yes"]').addEventListener('click',()=>choose('yes'));
+    panel.querySelector('[data-analytics="no"]').addEventListener('click',()=>choose('no'));
+    if (!choice || location.hash === '#preferencias-analitica') show();
+    if (choice === 'yes') start();
+    else if (choice === 'no') clearAnalyticsCookies();
+  }
+  document.addEventListener('DOMContentLoaded',configure);
+})();
 </script>
 
   <meta charset="UTF-8">
@@ -74,7 +129,7 @@
       {"@type": "City", "name": "San Cristóbal"},
       {"@type": "Country", "name": "Venezuela"}
     ],
-    "serviceType": ["Gestión de redes sociales", "Diseño de contenido", "Publicidad digital · Meta Ads", "Creación de Reels", "Asesoría creativa", "Edición de video", "Desarrollo web", "Diseño de identidad de marca"],
+    "serviceType": ["Gestión de redes sociales", "Diseño de contenido", "Publicidad digital · Meta Ads", "Creación de Reels", "Asesoría creativa", "Edición de video", "Desarrollo web", "Diseño de identidad de marca", "SEO local", "Perfil de Negocio de Google", "Consultoría y análisis de datos"],
     "priceRange": "$$$"
   }
     </script>
@@ -1169,6 +1224,20 @@ SOFTWARE.
   @media(max-width: 1000px) { #servicios .goals-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   @media(max-width: 700px) { #servicios .goals-grid { grid-template-columns: 1fr; } #servicios .goals-heading { margin-bottom: 16px; } }
 </style>
+<style id="capture-and-consent-layout">
+.capture-flow { list-style:none; padding:0; margin:24px auto 0; max-width:1000px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.capture-flow li { min-width:0; padding:12px 0; }
+.capture-flow strong,.capture-flow span { display:block; }
+.capture-flow span { margin-top:6px; }
+@media(max-width:850px){.capture-flow{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:420px){.capture-flow{grid-template-columns:1fr;gap:4px;}}
+.analytics-choice { position:fixed; z-index:1001; inset:auto 16px 16px; max-width:540px; max-height:calc(100dvh - 32px); overflow:auto; padding:18px; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 36px rgba(11,11,11,.18); }
+.analytics-choice[hidden]{display:none;}
+.analytics-choice p{margin:0 0 10px;}
+.analytics-choice a{text-decoration:underline;}
+.analytics-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.analytics-actions button{flex:1;min-height:44px;padding:8px 14px;cursor:pointer;border:1px solid currentColor;border-radius:8px;background:var(--paper);color:var(--ink);}
+</style>
 </head>
 
 <body>
@@ -1226,7 +1295,7 @@ SOFTWARE.
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#como-trabajamos">Opciones y precios</a>
       <a href="#web">Web</a>
-      <a href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Cotizar por WhatsApp →</a>
+      <a data-wa-service="general" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Cotizar por WhatsApp →</a>
       <label class="theme-switch" title="Cambiar modo de color"><input id="themeToggle" type="checkbox" aria-label="Activar modo oscuro"><span class="slider round"><span class="sun-moon"><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg></span><span class="stars"><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg></span></span></label>
     </nav>
     <button class="menu" id="menuButton" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -1242,7 +1311,7 @@ SOFTWARE.
         <h1>Tu negocio tiene potencial.<br><em>Hagamos que más personas lo conozcan.</em></h1>
         <p class="lede">Gestionamos tus redes, creamos contenido y campañas de publicidad, desarrollamos tu web y optimizamos tu presencia en Google para facilitar que te encuentren y te contacten.</p>
         <div class="actions">
-          <a class="btn uiverse-wa" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank"><span class="uiverse-label">Hablemos de tu negocio →</span><span class="hoverEffect" aria-hidden="true"><span></span></span></a>
+          <a data-wa-service="contacto" class="btn uiverse-wa" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank"><span class="uiverse-label">Hablemos de tu negocio →</span><span class="hoverEffect" aria-hidden="true"><span></span></span></a>
           <a class="text-link" href="#portafolio">Ver nuestros proyectos</a>
         </div>
       </div>
@@ -1293,11 +1362,11 @@ SOFTWARE.
 
 
 <section class="section services" id="servicios"><div class="section-inner"><div class="reveal goals-heading"><span class="eyebrow">Elige por dónde empezar</span><h2>¿Qué quieres lograr <em>con tu negocio?</em></h2><p class="services-lede">Identifica lo que necesitas. Nosotros te ayudamos a elegir cómo resolverlo.</p></div><div class="service-grid goals-grid">
-<article class="service reveal goal-card" id="objetivo-redes"><span class="eyebrow">Contenido y redes</span><h3>Quiero delegar mis redes.</h3><p class="service-summary">Nos encargamos de planificar, grabar, publicar y atender las consultas iniciales de tus clientes.</p><div class="goal-action"><a class="text-link" href="#como-trabajamos">Ver planes mensuales →</a></div><details class="scope-details" id="content-kit"><summary>Edición y producción de contenido</summary><p>Si ya grabaste, editamos tus videos. Si necesitas material nuevo, cotizamos producción de fotos y videos, edición y entrega organizada. Cantidades, formatos, grabación y revisiones se definen en la propuesta.</p><p>La gestión de redes y los anuncios se acuerdan según el servicio. El presupuesto publicitario se paga aparte.</p><a class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20videos%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar producción audiovisual →</a></details></article>
-<article class="service reveal goal-card" id="objetivo-captacion"><span class="eyebrow">Publicidad en Meta</span><h3>Quiero recibir más consultas.</h3><p class="service-summary">Creamos campañas para acercar tu oferta a potenciales clientes y facilitar que te contacten.</p><div class="goal-action"><a class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20anunciar%20mi%20negocio." target="_blank" rel="noopener noreferrer">Consultar campañas →</a></div><details class="scope-details"><summary>Qué incluye y qué va aparte</summary><p>Estrategia, configuración, seguimiento, ajustes y reporte. La creación de piezas se define en la propuesta; el dinero para publicar los anuncios se paga aparte.</p></details></article>
+<article class="service reveal goal-card" id="objetivo-redes"><span class="eyebrow">Contenido y redes</span><h3>Quiero delegar mis redes.</h3><p class="service-summary">Nos encargamos de planificar, grabar, publicar y atender las consultas iniciales de tus clientes.</p><div class="goal-action"><a class="text-link" href="#como-trabajamos">Ver planes mensuales →</a></div><details class="scope-details" id="content-kit"><summary>Edición y producción de contenido</summary><p>Si ya grabaste, editamos tus videos. Si necesitas material nuevo, cotizamos producción de fotos y videos, edición y entrega organizada. Cantidades, formatos, grabación y revisiones se definen en la propuesta.</p><p>La gestión de redes y los anuncios se acuerdan según el servicio. El presupuesto publicitario se paga aparte.</p><a data-wa-service="produccion" class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20videos%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar producción audiovisual →</a></details></article>
+<article class="service reveal goal-card" id="objetivo-captacion"><span class="eyebrow">Publicidad en Meta</span><h3>Quiero recibir más consultas.</h3><p class="service-summary">Creamos campañas para acercar tu oferta a potenciales clientes y facilitar que te contacten.</p><div class="goal-action"><a data-wa-service="meta_ads" class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20anunciar%20mi%20negocio." target="_blank" rel="noopener noreferrer">Consultar campañas →</a></div><details class="scope-details"><summary>Qué incluye y qué va aparte</summary><p>Estrategia, configuración, seguimiento, ajustes y reporte. La creación de piezas se define en la propuesta; el dinero para publicar los anuncios se paga aparte.</p></details></article>
 <article class="service reveal goal-card" id="objetivo-web"><span class="eyebrow">Desarrollo web</span><h3>Quiero facilitar pedidos y cotizaciones.</h3><p class="service-summary">Una web, menú o catálogo donde tus clientes puedan consultar lo que vendes y saber cómo pedirlo.</p><div class="goal-action"><a class="text-link" href="#web">Ver soluciones web →</a></div><details class="scope-details"><summary>Qué incluye y cómo se cotiza</summary><p>Estructura, diseño, desarrollo y publicación. Menús, catálogos, pedidos por WhatsApp e integraciones se acuerdan según el proyecto. Dominio, alojamiento, mantenimiento y otras herramientas se detallan en la propuesta.</p><p>Se cotiza por proyecto. No incluye crear la identidad de marca.</p></details></article>
 <article class="service reveal goal-card" id="presencia-google"><span class="eyebrow">SEO y presencia en Google</span><h3>Quiero que me encuentren en Google.</h3><p class="service-summary">Optimizamos la información de tu negocio y facilitamos que tus clientes encuentren tus servicios y formas de contacto.</p><div class="goal-action"><a class="text-link" href="#google-servicio">Ver servicio de Google →</a></div></article>
-<article class="service reveal goal-card" id="objetivo-marca"><span class="eyebrow">Branding e identidad</span><h3>Quiero que mi marca se diferencie.</h3><p class="service-summary">Definimos cómo se ve, cómo habla y qué la hace reconocible frente a otras opciones.</p><div class="goal-action"><a class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20mi%20identidad%20de%20marca." target="_blank" rel="noopener noreferrer">Cotizar identidad de marca →</a></div><details class="scope-details"><summary>Qué incluye y cómo se cotiza</summary><ul class="service-list"><li>Posicionamiento y tono de voz.</li><li>Logotipo y sistema visual: colores y tipografías.</li><li>Manual de marca y aplicaciones acordadas para redes, empaques o papelería.</li></ul><p>Presupuesto por proyecto, según estrategia, aplicaciones y revisiones. La web se cotiza aparte.</p></details></article>
+<article class="service reveal goal-card" id="objetivo-marca"><span class="eyebrow">Branding e identidad</span><h3>Quiero que mi marca se diferencie.</h3><p class="service-summary">Definimos cómo se ve, cómo habla y qué la hace reconocible frente a otras opciones.</p><div class="goal-action"><a data-wa-service="branding" class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20mi%20identidad%20de%20marca." target="_blank" rel="noopener noreferrer">Cotizar identidad de marca →</a></div><details class="scope-details"><summary>Qué incluye y cómo se cotiza</summary><ul class="service-list"><li>Posicionamiento y tono de voz.</li><li>Logotipo y sistema visual: colores y tipografías.</li><li>Manual de marca y aplicaciones acordadas para redes, empaques o papelería.</li></ul><p>Presupuesto por proyecto, según estrategia, aplicaciones y revisiones. La web se cotiza aparte.</p></details></article>
 <article class="service reveal goal-card" id="objetivo-medicion"><span class="eyebrow">Consultoría y análisis</span><h3>Quiero saber qué está funcionando.</h3><p class="service-summary">Revisamos los datos disponibles y proponemos qué contenido, anuncios o pasos de contacto conviene mejorar.</p><div class="goal-action"><a class="text-link" href="#plan-captacion">Ver plan con medición →</a></div><details class="scope-details"><summary>¿Qué podemos analizar?</summary><p>Contenido, rendimiento de campañas e interacciones web cuando exista una implementación compatible de Google Analytics 4. También ofrecemos auditorías y estrategias como servicios independientes.</p></details></article>
 </div><p class="services-lede goals-help">¿No sabes cuál elegir? <a class="text-link" href="#contacto">Cuéntanos qué necesita tu negocio →</a></p></div></section>
 
@@ -1311,13 +1380,13 @@ SOFTWARE.
         <div class="project-grid">
           <article class="case-card reveal" id="caso-burbu">
             <div class="case-top case-top--burbu case-top--foto case-top--compact"><img class="case-foto" src="/images/fotos/burbu-fotograma.jpg" alt="Bebida de fresa de Burbu Fresh, fotograma de un video realizado para el negocio" loading="lazy" decoding="async" width="480" height="854"><span class="case-number">01</span></div>
-            <div class="case-content"><span class="case-category">Burbu Fresh</span><h3>Comunicar la experiencia de Burbu Fresh</h3><p class="case-brief"><strong>Necesidad:</strong> atraer visitas por la experiencia que ofrece el negocio.</p><p class="case-brief"><strong>Enfoque y ejecución:</strong> mostramos la actividad de cerámica y el ambiente en dos videos para comunicar motivos concretos para visitar el local.</p><p class="case-result"><strong>Resultado reportado:</strong> el cliente señaló que tuvo fines de semana llenos después de la colaboración. No se atribuye una cifra de ventas a los videos.</p><div class="case-actions"><a class="case-buy" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20videos%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero un video para mi negocio →</a></div></div></article>
+            <div class="case-content"><span class="case-category">Burbu Fresh</span><h3>Comunicar la experiencia de Burbu Fresh</h3><p class="case-brief"><strong>Necesidad:</strong> atraer visitas por la experiencia que ofrece el negocio.</p><p class="case-brief"><strong>Enfoque y ejecución:</strong> mostramos la actividad de cerámica y el ambiente en dos videos para comunicar motivos concretos para visitar el local.</p><p class="case-result"><strong>Resultado reportado:</strong> el cliente señaló que tuvo fines de semana llenos después de la colaboración. No se atribuye una cifra de ventas a los videos.</p><div class="case-actions"><a data-wa-service="produccion" class="case-buy" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20videos%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero un video para mi negocio →</a></div></div></article>
           <article class="case-card reveal" id="caso-brasas">
             <div class="case-top case-top--brasa case-top--foto"><video class="case-foto" muted loop autoplay playsinline preload="metadata" poster="/images/fotos/brasas-banner.jpg?v=2" src="/images/videos/brasas-banner.mp4?v=2"></video><span class="case-art" data-parallax="0.08">MIGUEL<br>BRASAS</span><span class="case-number">02</span></div>
-            <div class="case-content"><span class="case-category">Miguel Brasas</span><h3>Producción audiovisual para eventos de Miguel Brasas</h3><p class="case-brief"><strong>Necesidad:</strong> mostrar el servicio de catering a personas que no asistieron al evento.</p><p class="case-brief"><strong>Enfoque y ejecución:</strong> grabamos y editamos la preparación y el servicio en vivo para que el público conociera la experiencia y el trabajo detrás del evento.</p><div class="case-actions"><a class="case-buy" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20la%20cobertura%20de%20mi%20evento." target="_blank" rel="noopener noreferrer">Quiero grabar mi evento →</a></div><p class="case-result">El cliente destacó que el video reflejaba la experiencia que quería comunicar.</p></div></article>
+            <div class="case-content"><span class="case-category">Miguel Brasas</span><h3>Producción audiovisual para eventos de Miguel Brasas</h3><p class="case-brief"><strong>Necesidad:</strong> mostrar el servicio de catering a personas que no asistieron al evento.</p><p class="case-brief"><strong>Enfoque y ejecución:</strong> grabamos y editamos la preparación y el servicio en vivo para que el público conociera la experiencia y el trabajo detrás del evento.</p><div class="case-actions"><a data-wa-service="produccion" class="case-buy" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20la%20cobertura%20de%20mi%20evento." target="_blank" rel="noopener noreferrer">Quiero grabar mi evento →</a></div><p class="case-result">El cliente destacó que el video reflejaba la experiencia que quería comunicar.</p></div></article>
           <article class="case-card reveal" id="caso-establo">
             <div class="case-top case-top--establo case-top--foto"><img class="case-foto" src="/images/fotos/establo-banner.jpg?v=3" alt="Cortes de carne jugosa servidos en El Establo" loading="lazy" decoding="async" width="670" height="343"><span class="case-art" data-parallax="0.08">EL<br>ESTABLO</span><span class="case-number">03</span></div>
-            <div class="case-content"><span class="case-category">El Establo</span><h3>Publicidad y contenido para El Establo</h3><p class="case-brief"><strong>Necesidad:</strong> dar a conocer la oferta de almuerzos entre semana, además de la parrilla.</p><p class="case-brief"><strong>Enfoque y ejecución:</strong> combinamos contenido y publicidad para comunicar las distintas opciones de visita al restaurante.</p><p class="case-result"><strong>2.138 visitas al perfil de Instagram</strong> registradas por la campaña del 22 de julio al 20 de agosto. La cifra mide visitas al perfil, no ventas ni reservas.</p><div class="case-actions"><a class="case-buy" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20anunciar%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero anunciar mi negocio →</a></div></div></article>
+            <div class="case-content"><span class="case-category">El Establo</span><h3>Publicidad y contenido para El Establo</h3><p class="case-brief"><strong>Necesidad:</strong> dar a conocer la oferta de almuerzos entre semana, además de la parrilla.</p><p class="case-brief"><strong>Enfoque y ejecución:</strong> combinamos contenido y publicidad para comunicar las distintas opciones de visita al restaurante.</p><p class="case-result"><strong>2.138 visitas al perfil de Instagram</strong> registradas por la campaña del 22 de julio al 20 de agosto. La cifra mide visitas al perfil, no ventas ni reservas.</p><div class="case-actions"><a data-wa-service="meta_ads" class="case-buy" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20anunciar%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero anunciar mi negocio →</a></div></div></article>
           <div class="project-arrows">
             <button class="project-control" id="projectPrev" type="button" aria-label="Proyecto anterior">‹</button>
             <button class="project-control" id="projectNext" type="button" aria-label="Proyecto siguiente">›</button>
@@ -1333,17 +1402,17 @@ SOFTWARE.
 </div>
     </section>
 
-<section class="section plans" id="como-trabajamos"><div class="section-inner"><div class="reveal"><span class="eyebrow">Trabaja con nosotros</span><h2 class="packages-title">Nos encargamos del<br><em>marketing de tu negocio.</em></h2><p class="services-lede">Conectamos la estrategia y el contenido con la atención de consultas. Si necesitas atraer más contactos, sumamos publicidad y medición para ajustar las acciones según los datos.</p></div>
-<div class="plans-grid monthly-options">
-<article class="plan reveal"><span class="eyebrow">Acompañamiento mensual</span><h3>Gestión de redes</h3><span class="plan-price">$300<small> USD / mes</small></span><p>Delega tus redes sociales y mantén tu negocio visible y disponible para tus clientes.</p><div class="plan-group"><b>Contenido y comunidad</b><ul><li>8 publicaciones principales al mes, con hasta 6 reels incluidos.</li><li>12 historias individuales.</li><li>Estrategia, planificación, grabación, diseño, edición y publicación.</li><li>Gestión de comentarios y consultas comerciales: respondemos dudas iniciales y orientamos a reservas, cotizaciones o llamadas.</li></ul></div><div class="plan-group"><b>Presencia y seguimiento</b><ul><li>Optimización de Instagram y Perfil de Negocio de Google.</li><li>Consultoría, informe mensual y propuestas de mejora.</li><li>Meta Ads disponible como servicio adicional.</li></ul></div><p class="plan-claro">Los formatos se distribuyen según la estrategia acordada.</p><a class="btn btn-outline" data-wa-service="plan_300" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Me%20interesa%20el%20plan%20mensual%20Gesti%C3%B3n%20de%20redes%20de%20%24300." target="_blank" rel="noopener noreferrer">Consultar plan de $300 →</a></article>
-<article class="plan featured reveal" id="plan-captacion"><span class="eyebrow">Contenido, publicidad y datos</span><h3>Marketing y captación</h3><span class="plan-price">$500<small> USD / mes</small></span><p>Combina contenido, publicidad, gestión de consultas y análisis de datos para desarrollar un canal de captación de clientes.</p><div class="plan-group"><b>Todo lo esencial, con mayor producción</b><ul><li>12 publicaciones principales al mes, con hasta 8 reels incluidos.</li><li>20 historias individuales.</li><li>Estrategia, grabación, diseño, edición, publicación, gestión de comentarios y consultas comerciales iniciales.</li><li>Optimización de Instagram y Perfil de Negocio de Google.</li></ul></div><div class="plan-group"><b>Publicidad y medición</b><ul><li>Gestión de campañas en Meta Ads según la estrategia.</li><li>Google Analytics 4 en webs compatibles, con acceso autorizado.</li><li>Seguimiento quincenal de contenido, anuncios e interacciones web disponibles.</li><li>Consultoría y propuestas de mejora: analizamos qué contenido despierta interés, qué anuncios conviene ajustar y qué pasos pueden facilitar las consultas.</li></ul></div><p class="plan-claro">Los formatos se distribuyen según la estrategia acordada.</p><a class="btn" data-wa-service="plan_500" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Me%20interesa%20el%20plan%20mensual%20Marketing%20y%20captaci%C3%B3n%20de%20%24500." target="_blank" rel="noopener noreferrer">Consultar plan de $500 →</a></article>
+<section class="section plans" id="como-trabajamos"><div class="section-inner"><div class="reveal"><span class="eyebrow">Trabaja con nosotros</span><h2 class="packages-title">Nos encargamos del<br><em>marketing de tu negocio.</em></h2><p class="services-lede">Planificamos el contenido y atendemos las consultas de tus clientes. Con el plan de $500 también gestionamos anuncios y analizamos los datos para decidir qué mejorar.</p></div>
+<ol class="capture-flow" aria-label="Cómo conectamos contenido, consultas y medición"><li><strong>01 · Estrategia</strong><span>Definimos qué comunicar y a quién.</span></li><li><strong>02 · Visibilidad</strong><span>Creamos contenido y, si contratas pauta, anuncios.</span></li><li><strong>03 · Consultas</strong><span>Orientamos a reservas, cotizaciones o llamadas.</span></li><li><strong>04 · Medición</strong><span>Revisamos los datos y proponemos mejoras.</span></li></ol><div class="plans-grid monthly-options">
+<article class="plan reveal"><span class="eyebrow">Acompañamiento mensual</span><h3>Gestión de redes</h3><span class="plan-price">$300<small> USD / mes</small></span><p>Delega tus redes sociales y mantén tu negocio visible y disponible para tus clientes.</p><div class="plan-group"><b>Contenido y comunidad</b><ul><li>8 publicaciones principales al mes, con hasta 6 reels incluidos.</li><li>12 historias individuales.</li><li>Estrategia, planificación, grabación, diseño, edición y publicación.</li><li>Gestión de comentarios y consultas comerciales: respondemos dudas iniciales y orientamos a reservas, cotizaciones o llamadas.</li></ul></div><div class="plan-group"><b>Presencia y seguimiento</b><ul><li>Optimización de Instagram y Perfil de Negocio de Google.</li><li>Consultoría, informe mensual y propuestas de mejora.</li><li>Meta Ads disponible como servicio adicional.</li></ul></div><p class="plan-claro">Adaptamos los formatos a la estrategia acordada.</p><a class="btn btn-outline" data-wa-service="plan_300" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Me%20interesa%20el%20plan%20mensual%20Gesti%C3%B3n%20de%20redes%20de%20%24300." target="_blank" rel="noopener noreferrer">Consultar plan de $300 →</a></article>
+<article class="plan featured reveal" id="plan-captacion"><span class="eyebrow">Contenido, publicidad y datos</span><h3>Marketing y captación</h3><span class="plan-price">$500<small> USD / mes</small></span><p>Combina contenido, publicidad, gestión de consultas y análisis de datos para desarrollar un canal de captación de clientes.</p><div class="plan-group"><b>Producción y gestión comercial</b><ul><li>12 publicaciones principales al mes, con hasta 8 reels incluidos.</li><li>20 historias individuales.</li><li>Estrategia, grabación, diseño, edición, publicación, gestión de comentarios y consultas comerciales iniciales.</li><li>Optimización de Instagram y Perfil de Negocio de Google.</li></ul></div><div class="plan-group"><b>Publicidad y medición</b><ul><li>Gestión de campañas en Meta Ads según la estrategia.</li><li>Google Analytics 4 en webs compatibles, con acceso autorizado.</li><li>Seguimiento quincenal de contenido, anuncios e interacciones web disponibles.</li><li>Consultoría y propuestas de mejora: analizamos qué contenido despierta interés, qué anuncios conviene ajustar y qué pasos pueden facilitar las consultas.</li></ul></div><p class="plan-claro">Los formatos se distribuyen según la estrategia acordada.</p><a class="btn" data-wa-service="plan_500" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Me%20interesa%20el%20plan%20mensual%20Marketing%20y%20captaci%C3%B3n%20de%20%24500." target="_blank" rel="noopener noreferrer">Consultar plan de $500 →</a></article>
 </div>
-<p class="plans-note" style="max-width:1000px;margin:18px auto 0">Contratación mensual, sin permanencia mínima. Los reels forman parte del total de publicaciones. Las jornadas de grabación, horarios de atención comercial y alcance técnico se acuerdan por escrito antes de empezar.</p>
+<p class="plans-note" style="max-width:1000px;margin:18px auto 0">Contratación mensual, sin permanencia mínima. Los reels forman parte del total de publicaciones. Las jornadas de grabación, los horarios de atención y el alcance técnico se acuerdan por escrito. La inversión publicitaria, los desplazamientos, las licencias y otros costes externos se cobran por separado.</p>
 </div></section>
 
 <section class="section web" id="web">
       <div class="section-inner">
-        <div class="reveal"><span class="eyebrow">Desarrollo web</span><h2>Tu negocio merece algo más que un perfil de Instagram.</h2><p class="services-lede">Creamos páginas web, catálogos digitales, menús y cotizadores para que tus clientes conozcan tus productos, consulten tus servicios y sepan cómo hacer sus pedidos.</p><p class="web-scope">Si ya tienes identidad, trabajamos con ella. Si necesitas crearla, empezamos por el branding. Cada proyecto tiene su alcance y presupuesto.</p><a class="btn web-cta" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20mi%20web." rel="noopener noreferrer" target="_blank">Cotizar mi web →</a> <a class="text-link" href="#proyectos-web">Ver proyectos web →</a></div>
+        <div class="reveal"><span class="eyebrow">Desarrollo web</span><h2>Tu negocio merece algo más que un perfil de Instagram.</h2><p class="services-lede">Creamos páginas web, catálogos digitales, menús y cotizadores para que tus clientes conozcan tus productos, consulten tus servicios y sepan cómo hacer sus pedidos.</p><p class="web-scope">Si ya tienes identidad, trabajamos con ella. Si necesitas crearla, empezamos por el branding. Cada proyecto tiene su alcance y presupuesto.</p><a data-wa-service="web" class="btn web-cta" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20mi%20web." rel="noopener noreferrer" target="_blank">Cotizar mi web →</a> <a class="text-link" href="#proyectos-web">Ver proyectos web →</a></div>
         <div class="web-grid" id="proyectos-web">
           <article class="web-card reveal">
             <a class="web-shot" href="https://www.asoretatachira.com/" target="_blank" rel="noreferrer" aria-label="Visitar el sitio web de ASORETA Táchira"><img loading="lazy" decoding="async" src="/images/web-asoreta.jpg" alt="Vista del sitio web de ASORETA Táchira"></a>
@@ -1375,12 +1444,12 @@ SOFTWARE.
     <span class="eyebrow">Ya tienes el material</span><h2>Nosotros lo <em>editamos.</em></h2>
     <p class="services-lede">Envíanos tus videos y los preparamos para compartir.</p>
     <div class="editing-card"><div><h3>Edición de video</h3><p class="editing-price">Desde $14 <small>USD</small></p></div>
-    <div><p>Cortes, ajuste de color y efectos de sonido según lo que necesite tu pieza.</p><p>El precio y el alcance se confirman según el material y la edición solicitada.</p><a class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20la%20edici%C3%B3n%20de%20un%20video." target="_blank" rel="noopener noreferrer">Cotizar edición →</a></div></div>
+    <div><p>Cortes, ajuste de color y efectos de sonido según lo que necesite tu pieza.</p><p>El precio y el alcance se confirman según el material y la edición solicitada.</p><a data-wa-service="edicion" class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20la%20edici%C3%B3n%20de%20un%20video." target="_blank" rel="noopener noreferrer">Cotizar edición →</a></div></div>
   </div></section>
 
 <section class="section plans" id="servicios-puntuales"><div class="section-inner"><div class="reveal"><span class="eyebrow">Servicios independientes</span><h2 class="packages-title">Un proyecto <em>a la vez.</em></h2><p class="services-lede">Contrata solo lo que tu negocio necesita, sin una mensualidad.</p></div><div class="project-quote reveal"><p><strong>¿Necesitas un servicio específico?</strong> También puedes contratar auditorías de Instagram ($75), estrategia de contenido ($100/mes), Meta Ads (desde $150/mes), landing pages (desde $150), webs comerciales (desde $300) y Perfil de Negocio de Google (desde $75). Branding y producción audiovisual se cotizan según el proyecto.</p><a class="text-link" data-wa-service="personalizado" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20servicio%20personalizado." target="_blank" rel="noopener noreferrer">Cotizar mi proyecto →</a></div>
 <article class="one-off reveal"><div><span class="eyebrow">Proyecto puntual</span><h3>4 archivos + campaña</h3><span class="one-off-price">$150 USD <small>/ proyecto</small></span></div><div><ul><li>4 archivos multimedia.</li><li>Una campaña publicitaria y acompañamiento de hasta 15 días.</li></ul><a class="btn btn-outline" data-wa-service="proyecto_150" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Me%20interesa%20el%20proyecto%20de%204%20archivos%20y%20campa%C3%B1a%20por%20%24150." target="_blank" rel="noopener noreferrer">Consultar proyecto →</a></div></article>
-<article class="one-off reveal"><div><span class="eyebrow">Servicio puntual</span><h3>Un video + 7 días de anuncios</h3><span class="one-off-price">$70 USD <small>/ una vez</small></span></div><div><ul><li>1 video de hasta 60 segundos.</li><li>2 cambios incluidos.</li><li>Gestión de una campaña durante 7 días.</li></ul><a class="btn btn-outline" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20el%20video%20con%207%20d%C3%ADas%20de%20anuncios%20por%20%2470%20USD." target="_blank" rel="noopener noreferrer">Quiero este video →</a></div></article>
+<article class="one-off reveal"><div><span class="eyebrow">Servicio puntual</span><h3>Un video + 7 días de anuncios</h3><span class="one-off-price">$70 USD <small>/ una vez</small></span></div><div><ul><li>1 video de hasta 60 segundos.</li><li>2 cambios incluidos.</li><li>Gestión de una campaña durante 7 días.</li></ul><a data-wa-service="proyecto_70" class="btn btn-outline" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20el%20video%20con%207%20d%C3%ADas%20de%20anuncios%20por%20%2470%20USD." target="_blank" rel="noopener noreferrer">Quiero este video →</a></div></article>
 </div></section>
 
 <section class="section testimonial" id="testimonios">
@@ -1425,12 +1494,12 @@ SOFTWARE.
 
 
   <div aria-hidden="true" class="fade-sep" style="height: clamp(18px, 2vw, 26px); --sep-from:var(--paper);--sep-to:#0b0b0b"></div>
-<section class="section contact" id="contacto"><div class="aurora aurora--noche" aria-hidden="true"></div><div class="contact-copy reveal"><span class="eyebrow">Tu siguiente paso</span><h2>Empecemos con<em>tu negocio.</em></h2><p>Cuéntanos qué necesitas. No hace falta tenerlo todo definido: te ayudamos a elegir por dónde empezar.</p><div class="actions"><a class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Empecemos con mi negocio →</a></div><p class="contact-note">Sin formularios previos. El alcance, el presupuesto y las fechas los conversamos contigo.</p><div class="contact-details"><a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a><span>San Cristóbal · Venezuela</span></div></div><div class="contact-next reveal"><h3>¿Qué pasa después?</h3><ol><li>Nos cuentas sobre tu negocio y lo que necesitas.</li><li>Definimos qué incluye el proyecto, el precio y los tiempos.</li><li>Con la propuesta aprobada, empezamos a trabajar contigo.</li></ol><p>¿Prefieres escribir por correo? También te leemos allí.</p></div></section>
+<section class="section contact" id="contacto"><div class="aurora aurora--noche" aria-hidden="true"></div><div class="contact-copy reveal"><span class="eyebrow">Tu siguiente paso</span><h2>Empecemos con<em>tu negocio.</em></h2><p>Cuéntanos qué necesitas. No hace falta tenerlo todo definido: te ayudamos a elegir por dónde empezar.</p><div class="actions"><a data-wa-service="contacto" class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Empecemos con mi negocio →</a></div><p class="contact-note">Sin formularios previos. El alcance, el presupuesto y las fechas los conversamos contigo.</p><div class="contact-details"><a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a><span>San Cristóbal · Venezuela</span></div></div><div class="contact-next reveal"><h3>Para preparar tu propuesta</h3><ol><li>Cuéntanos qué vendes y dónde opera tu negocio.</li><li>Dinos qué quieres lograr: más consultas, delegar redes o mejorar tu presencia digital.</li><li>Si tienes redes o una web, compártenos el enlace.</li></ol><p>Te orientamos sobre el servicio que mejor encaja con tu necesidad.</p></div></section>
   </main>
 
 
   <section class="pre-footer" aria-label="Empecemos con tu negocio">
-    <a class="footer-cta" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">
+    <a data-wa-service="general" class="footer-cta" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">
       <span class="footer-cta-text">Empecemos con<em>tu negocio.</em></span>
       <span class="footer-cta-arrow" aria-hidden="true">→</span>
     </a>
@@ -1447,7 +1516,7 @@ SOFTWARE.
       </div>
       <div class="footer-data">
         <a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a>
-        <a href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">WhatsApp · +58 424-781-7241</a>
+        <a data-wa-service="general" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">WhatsApp · +58 424-781-7241</a>
         <span>San Cristóbal · Táchira · Venezuela</span>
       </div>
     </div>
@@ -1456,11 +1525,12 @@ SOFTWARE.
       <nav class="footer-legal" aria-label="Legal">
         <a href="/privacidad.html">Política de privacidad</a>
         <a href="/terminos.html">Términos y condiciones</a>
-        <a href="/cookies.html">Política de cookies</a>
+        <a href="/cookies.html">Política de cookies</a><a href="#preferencias-analitica" id="analytics-settings">Preferencias de analítica</a>
       </nav>
     </div>
   </footer>
 
+  <aside id="preferencias-analitica" class="analytics-choice" hidden aria-label="Preferencias de analítica"><p><strong>Analítica opcional</strong></p><p>Con tu permiso, usamos Google Analytics para saber qué servicios interesan y qué enlaces se usan. Puedes aceptar o rechazar y cambiar tu decisión cuando quieras. <a href="/cookies.html">Más información</a>.</p><div class="analytics-actions"><button type="button" data-analytics="yes">Aceptar analítica</button><button type="button" data-analytics="no">Rechazar analítica</button></div></aside>
   <!-- Cotización directa por WhatsApp. -->
   <button class="float float-talk uiverse-wa" id="talkButton" type="button"><span class="uiverse-label">Cotizar por WhatsApp</span><span class="hoverEffect" aria-hidden="true"><span></span></span></button>
 
@@ -1511,7 +1581,7 @@ SOFTWARE.
     var waBase = 'https://wa.me/584247817241?text=';
     var waGeneric = encodeURIComponent('Hola, DLA. Quiero una propuesta para mi negocio.');
     talkButton.addEventListener('click', () => {
-      window.dlaTrackWhatsApp?.('');
+      window.dlaTrackWhatsApp?.('flotante');
     window.open(waBase + waGeneric, '_blank', 'noopener,noreferrer');
     });
     let floatFrame = false;
@@ -1607,7 +1677,7 @@ SOFTWARE.
       if (event.target.closest('a, button') || index !== activeProject) return;
       const quote = card.querySelector('.case-buy');
       if (quote) {
-      window.dlaTrackWhatsApp?.('');
+      window.dlaTrackWhatsApp?.(quote.dataset.waService || 'portafolio');
       window.open(quote.href, '_blank', 'noopener,noreferrer');
     }
     }));
@@ -1892,7 +1962,7 @@ SOFTWARE.
 
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    // El plan Hobby permite visitas. data-wa-service identifica los CTA para una futura medición de clics.
+    // Vercel Web Analytics registra visitas; la analítica opcional de GA4 clasifica los clics comerciales.
   </script>
   <script>
   // Las estadísticas de Vercel solo existen en el sitio desplegado.
