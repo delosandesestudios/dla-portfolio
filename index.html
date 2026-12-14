@@ -1167,6 +1167,9 @@ SOFTWARE.
   #servicios .goals-help { max-width: none; margin-top: 18px; }
   #servicios .goals-help .text-link { display: inline; }
   #plan-captacion, #objetivo-medicion, #presencia-google, #objetivo-marca { scroll-margin-top: 100px; }
+  .extra-services { background: var(--paper); }
+  .extra-services > summary { padding: 22px clamp(20px, 5vw, 72px); color: var(--ink); font-weight: 700; cursor: pointer; }
+  .extra-services > summary:focus-visible { outline-offset: -4px; }
   .branding-section { background: #17131d; color: var(--cream); }
   .branding-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(24px, 5vw, 56px); border: 1px solid #806793; border-radius: 24px; background: linear-gradient(125deg, #352541, #201925 78%); }
   .branding-panel .eyebrow { color: #e3c9f9; }
@@ -1251,11 +1254,11 @@ SOFTWARE.
     <a class="brand" href="#inicio" aria-label="De los Andes Estudio, inicio">DLA <small>DE LOS ANDES ESTUDIO</small></a>
     <nav class="nav" id="nav" aria-label="Navegación principal">
       <a data-cta-id="menu_servicios" href="#servicios">Servicios</a>
+      <a data-cta-id="menu_como_trabajamos" href="#como-trabajamos">Planes mensuales</a>
       <a data-cta-id="menu_portafolio" href="#portafolio">Portafolio</a>
       <a data-cta-id="menu_proceso" href="#proceso">Proceso</a>
-      <a data-cta-id="menu_objetivo_marca" href="#objetivo-marca">Branding</a>
-      <a data-cta-id="menu_como_trabajamos" href="#como-trabajamos">Planes mensuales</a>
       <a data-cta-id="menu_web" href="#web">Web</a>
+      <a data-cta-id="menu_objetivo_marca" href="#objetivo-marca">Branding</a>
       <a data-cta-id="menu_propuesta" data-wa-service="general" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Pedir mi propuesta hoy</a>
       <label class="theme-switch" title="Cambiar modo de color"><input id="themeToggle" type="checkbox" aria-label="Activar modo oscuro"><span class="slider round"><span class="sun-moon"><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg></span><span class="stars"><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg></span></span></label>
     </nav>
@@ -1270,7 +1273,7 @@ SOFTWARE.
         <div class="hero-mark"><img class="logo-eye" src="/images/logo-original.png" alt="Logo de De los Andes Estudio" width="900" height="558" fetchpriority="high"></div>
         <p class="eyebrow">Estudio creativo en San Cristóbal</p>
         <h1>Haz que más clientes te encuentren <em>y te escriban cada semana.</em></h1>
-        <p class="lede">Nos ocupamos de tus redes, tus anuncios y tu web para que quien te descubre sepa qué ofreces y cómo pedir, reservar o escribirte.</p>
+        <p class="lede">Mostramos tu oferta, facilitamos los pedidos y las reservas, y atendemos las primeras consultas para que tú puedas seguir con tu negocio.</p>
         <div class="actions">
           <a data-cta-id="portada_agenda" data-wa-service="contacto" class="btn uiverse-wa" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20recibir%20m%C3%A1s%20consultas%20y%20reservas.%20%C2%BFPor%20d%C3%B3nde%20podemos%20empezar%3F" rel="noopener noreferrer" target="_blank"><span class="uiverse-label">Quiero llenar mi agenda</span><span class="hoverEffect" aria-hidden="true"><span></span></span></a>
           <a data-cta-id="portada_planes" class="text-link" href="#como-trabajamos">Ver planes mensuales →</a>
@@ -1322,17 +1325,26 @@ SOFTWARE.
     </section>
 
 
-<section class="section services" id="servicios"><div class="section-inner"><div class="reveal goals-heading"><h2>Más consultas, pedidos y reservas</h2></div><div class="service-grid goals-grid">
-<article class="service reveal goal-card" id="objetivo-redes"><span class="eyebrow">Contenido y redes</span><h3>Delega tus redes</h3><p class="service-summary">Tú atiendes tu negocio. Nosotros grabamos, publicamos y respondemos las primeras preguntas de tus clientes.</p><div class="goal-action"><a data-cta-id="servicios_redes" class="text-link" href="#como-trabajamos">Quiero delegar mis redes</a></div><details class="scope-details" id="content-kit"><summary>¿Necesitas fotos o videos?</summary><p>Si ya grabaste, podemos editar tu material. Si necesitas fotos o videos nuevos, nosotros los hacemos.</p><a data-cta-id="servicios_produccion" data-wa-service="produccion" class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20videos%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar producción audiovisual →</a></details></article>
-<article class="service reveal goal-card" id="objetivo-captacion"><span class="eyebrow">Publicidad en Meta</span><h3>Consigue más consultas con anuncios</h3><p class="service-summary">Ponemos tu oferta frente a quienes podrían comprar y les facilitamos escribirte para pedir precio o disponibilidad.</p><div class="goal-action"><a data-cta-id="servicios_anuncios" data-wa-service="meta_ads" class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20una%20campa%C3%B1a%20en%20Meta%20Ads%20para%20recibir%20m%C3%A1s%20consultas." target="_blank" rel="noopener noreferrer">Activar mi campaña</a></div></article>
-<article class="service reveal goal-card" id="objetivo-web"><span class="eyebrow">Desarrollo web</span><h3>Recibe pedidos desde tu web</h3><p class="service-summary">Comparte un solo enlace con tu menú o catálogo. Tus clientes eligen y hacen el pedido desde el teléfono.</p><div class="goal-action"><a data-cta-id="servicios_web" class="text-link" href="#web">Quiero recibir pedidos por mi web →</a></div></article>
+<section class="section services" id="servicios"><div class="section-inner"><div class="reveal goals-heading"><h2>De atraer miradas a recibir pedidos</h2></div><div class="service-grid goals-grid">
+<article class="service reveal goal-card" id="objetivo-captacion"><span class="eyebrow">Atraer</span><h3>Haz que vean tu oferta</h3><p class="service-summary">Creamos contenido y anuncios para que más personas sepan qué vendes y por qué vale la pena escribirte.</p><div class="goal-action"><a data-cta-id="servicios_anuncios" data-wa-service="meta_ads" class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20una%20campa%C3%B1a%20en%20Meta%20Ads%20para%20recibir%20m%C3%A1s%20consultas." target="_blank" rel="noopener noreferrer">Activar mi campaña</a></div></article>
+<article class="service reveal goal-card" id="objetivo-web"><span class="eyebrow">Convertir</span><h3>Facilita el pedido</h3><p class="service-summary">Pon el menú, el catálogo o la cotización a un toque. Tus clientes pueden elegir y pedir desde el teléfono.</p><div class="goal-action"><a data-cta-id="servicios_web" class="text-link" href="#web">Quiero recibir pedidos por mi web →</a></div></article>
+<article class="service reveal goal-card" id="objetivo-redes"><span class="eyebrow">Acompañar</span><h3>Delega las primeras consultas</h3><p class="service-summary">Llevamos tus redes y respondemos las primeras preguntas. Tú puedes dedicar ese tiempo a atender clientes y pedidos.</p><div class="goal-action"><a data-cta-id="servicios_redes" class="text-link" href="#como-trabajamos">Quiero delegar mis redes</a></div></article>
 </div><p class="services-lede goals-help"><a data-cta-id="servicios_propuesta" class="text-link" href="#contacto">Pedir mi propuesta hoy</a></p></div></section>
 
-  <div aria-hidden="true" class="fade-sep" style="height: clamp(30px, 4vw, 52px); --sep-from:var(--paper);--sep-to:#211a2b"></div>
+  <div aria-hidden="true" class="fade-sep" style="--sep-from:var(--paper);--sep-to:#17131d"></div>
+
+<section class="section plans" id="como-trabajamos"><div class="section-inner"><div class="reveal"><h2 class="packages-title">Elige cuánto quieres delegar</h2></div>
+<div class="plans-grid monthly-options">
+<article class="plan reveal"><h3>Gestión de redes</h3><p>Delega el contenido y las primeras respuestas. Nos ocupamos de grabar, publicar y atender las consultas que lleguen por redes.</p><span class="plan-price">$300<small> USD / mes</small></span><div class="plan-group"><b>Qué incluye</b><ul><li>8 publicaciones al mes, hasta 6 de ellas reels, y 12 historias.</li><li>Planificación, grabación, diseño y edición.</li><li>Publicación y respuesta inicial a comentarios y mensajes.</li><li>Ajustes en Instagram y en el Perfil de Negocio de Google.</li><li>Informe mensual con recomendaciones.</li></ul></div><a data-cta-id="plan_300" class="btn btn-outline" data-wa-service="plan_300" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20delegar%20mis%20redes%20con%20el%20plan%20Gesti%C3%B3n%20de%20redes%20de%20%24300%20al%20mes." target="_blank" rel="noopener noreferrer">Quiero delegar mis redes</a></article>
+<article class="plan featured reveal" id="plan-captacion"><h3>Marketing y captación</h3><p>Además de llevar tus redes, lanzamos y ajustamos anuncios para atraer más consultas, cotizaciones y reservas.</p><span class="plan-price">$500<small> USD / mes</small></span><div class="plan-group"><b>Qué incluye</b><ul><li>12 publicaciones al mes, hasta 8 de ellas reels, y 20 historias.</li><li>Producción, publicación y primeras respuestas en redes.</li><li>Ajustes en Instagram y en el Perfil de Negocio de Google.</li><li>Creación y gestión de campañas en Meta.</li><li id="objetivo-medicion">Revisión de contenido y anuncios cada 15 días.</li></ul></div><a data-cta-id="plan_500" class="btn" data-wa-service="plan_500" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20recibir%20m%C3%A1s%20consultas%20con%20el%20plan%20Marketing%20y%20captaci%C3%B3n%20de%20%24500%20al%20mes." target="_blank" rel="noopener noreferrer">Quiero captar más clientes</a></article>
+</div>
+<p class="plans-note" style="max-width:1000px;margin:18px auto 0">Planes mensuales sin permanencia mínima. <a data-cta-id="planes_preguntas" class="text-link" href="#faq">Preguntas sobre los planes</a></p>
+</div></section>
+
 <section class="section projects" id="portafolio">
       <div class="section-inner">
         <div class="section-head reveal">
-          <h2>Lo que hicimos<br><em>con nuestros clientes</em></h2>
+          <h2>Cómo lo hicimos<br><em>con negocios locales</em></h2>
           
         </div>
         <div class="project-grid">
@@ -1360,42 +1372,9 @@ SOFTWARE.
 </div>
     </section>
 
-<section class="section branding-section" id="objetivo-marca" aria-labelledby="branding-title">
-  <div class="section-inner branding-panel">
-    <div>
-      <span class="eyebrow">Branding</span>
-      <h2 id="branding-title">Crea o renueva tu marca</h2>
-      <dl>
-        <dt>Vas a lanzar tu negocio</dt>
-        <dd>Define qué te distingue, cómo lo cuentas y cómo se ve tu marca desde el primer día.</dd>
-        <dt>Tu negocio creció</dt>
-        <dd>Pon tu imagen a la altura de lo que vendes antes de invertir en atraer más clientes.</dd>
-      </dl>
-      <a data-cta-id="branding_propuesta" class="btn" data-wa-service="branding" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20proyecto%20de%20branding.%20%C2%BFPodemos%20hablar%20sobre%20la%20identidad%20de%20mi%20negocio%3F" target="_blank" rel="noopener noreferrer">Cotizar mi proyecto de branding</a>
-    </div>
-    <div>
-      <h3>Qué te llevas</h3>
-      <ul>
-        <li><strong>Posicionamiento y tono de voz</strong> para explicar qué ofreces y por qué elegirte.</li>
-        <li><strong>Identidad visual</strong> con logotipo, colores y tipografías.</li>
-        <li><strong>Manual de marca</strong> para llevar la misma identidad a redes, web, empaques o piezas impresas.</li>
-      </ul>
-      <p>Cotizamos la identidad como un proyecto único.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section plans" id="como-trabajamos"><div class="section-inner"><div class="reveal"><h2 class="packages-title">Planes para delegar tus redes y captar clientes</h2></div>
-<div class="plans-grid monthly-options">
-<article class="plan reveal"><h3>Gestión de redes</h3><p>Te ocupas de tu negocio mientras nosotros mantenemos tus redes al día y atendemos las primeras consultas.</p><span class="plan-price">$300<small> USD / mes</small></span><div class="plan-group"><b>Qué incluye</b><ul><li>8 publicaciones al mes, hasta 6 de ellas reels, y 12 historias.</li><li>Planificación, grabación, diseño y edición.</li><li>Publicación y respuesta inicial a comentarios y mensajes.</li><li>Ajustes en Instagram y en el Perfil de Negocio de Google.</li><li>Informe mensual con recomendaciones.</li></ul></div><a data-cta-id="plan_300" class="btn btn-outline" data-wa-service="plan_300" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20delegar%20mis%20redes%20con%20el%20plan%20Gesti%C3%B3n%20de%20redes%20de%20%24300%20al%20mes." target="_blank" rel="noopener noreferrer">Quiero delegar mis redes</a></article>
-<article class="plan featured reveal" id="plan-captacion"><h3>Marketing y captación</h3><p>Suma anuncios para llegar a clientes con intención de comprar y facilitar que te pidan precio o reserven.</p><span class="plan-price">$500<small> USD / mes</small></span><div class="plan-group"><b>Qué incluye</b><ul><li>12 publicaciones al mes, hasta 8 de ellas reels, y 20 historias.</li><li>Producción, publicación y primeras respuestas en redes.</li><li>Ajustes en Instagram y en el Perfil de Negocio de Google.</li><li>Creación y gestión de campañas en Meta.</li><li id="objetivo-medicion">Revisión de contenido y anuncios cada 15 días.</li></ul></div><a data-cta-id="plan_500" class="btn" data-wa-service="plan_500" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20recibir%20m%C3%A1s%20consultas%20con%20el%20plan%20Marketing%20y%20captaci%C3%B3n%20de%20%24500%20al%20mes." target="_blank" rel="noopener noreferrer">Quiero captar más clientes</a></article>
-</div>
-<p class="plans-note" style="max-width:1000px;margin:18px auto 0">Planes mensuales sin permanencia mínima. <a data-cta-id="planes_preguntas" class="text-link" href="#faq">Preguntas sobre los planes</a></p>
-</div></section>
-
 <section class="section web" id="web">
       <div class="section-inner">
-        <div class="reveal"><span class="eyebrow">Desarrollo web</span><h2>Tus pedidos empiezan con un enlace</h2><p class="services-lede">Creamos tu web, menú, catálogo o cotizador para que tus clientes puedan ver qué vendes, elegir y hacer su pedido.</p><p class="web-scope">Si tu negocio también necesita una identidad, podemos <a data-cta-id="web_ver_branding" class="text-link" href="#objetivo-marca">trabajar tu marca primero</a>.</p><a data-cta-id="web_cotizar" data-wa-service="web" class="btn web-cta" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20una%20web%20para%20que%20mis%20clientes%20puedan%20hacer%20pedidos%20o%20solicitar%20cotizaciones." rel="noopener noreferrer" target="_blank">Cotizar mi web hoy</a> <a data-cta-id="web_ver_proyectos" class="text-link" href="#proyectos-web">Ver proyectos web →</a> <a data-cta-id="web_ver_google" class="text-link" href="#google-servicio">Mejorar mi presencia en Google →</a></div>
+        <div class="reveal"><span class="eyebrow">Desarrollo web</span><h2>Tus pedidos empiezan con un enlace</h2><p class="services-lede">Creamos tu web, menú, catálogo o cotizador para que tus clientes puedan ver qué vendes, elegir y hacer su pedido.</p><p class="web-scope">Si tu imagen se quedó atrás, podemos <a data-cta-id="web_ver_branding" class="text-link" href="#objetivo-marca">poner tu marca al día</a> antes de atraer más tráfico.</p><a data-cta-id="web_cotizar" data-wa-service="web" class="btn web-cta" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20una%20web%20para%20que%20mis%20clientes%20puedan%20hacer%20pedidos%20o%20solicitar%20cotizaciones." rel="noopener noreferrer" target="_blank">Cotizar mi web hoy</a> <a data-cta-id="web_ver_proyectos" class="text-link" href="#proyectos-web">Ver proyectos web →</a> <a data-cta-id="web_ver_google" class="text-link" href="#google-servicio">Mejorar mi presencia en Google →</a></div>
         <div class="web-grid" id="proyectos-web">
           <article class="web-card reveal">
             <a data-cta-id="asoreta_imagen" class="web-shot" href="https://www.asoretatachira.com/" target="_blank" rel="noreferrer" aria-label="Visitar el sitio web de ASORETA Táchira"><img loading="lazy" decoding="async" src="/images/web-asoreta.jpg" alt="Vista del sitio web de ASORETA Táchira"></a>
@@ -1421,19 +1400,6 @@ SOFTWARE.
       </div>
     </section>
 
-<section class="section web" id="google-servicio"><div class="section-inner"><div class="reveal"><span class="eyebrow">SEO y presencia en Google</span><h2 id="presencia-google">Haz que sea fácil encontrarte en Google</h2><p class="services-lede">Actualizamos tu Perfil de Negocio para que quien te busque pueda ver si estás abierto, cómo llegar y cómo contactarte.</p><a data-cta-id="google_cotizar" class="text-link" data-wa-service="google" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20mejorar%20la%20presencia%20de%20mi%20negocio%20en%20Google." target="_blank" rel="noopener noreferrer">Mejorar mi presencia en Google →</a></div></div></section>
-
-<section class="section editing-section" id="edicion-video"><div class="section-inner reveal">
-    <h2>De tus grabaciones a un video listo para publicar</h2>
-    <div class="editing-card"><div><h3>Edición de video</h3></div>
-    <div><p>Envíanos tus grabaciones. Elegimos las tomas y ajustamos los cortes, el color y el sonido.</p><a data-cta-id="edicion_cotizar" data-wa-service="edicion" class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20la%20edici%C3%B3n%20de%20un%20video." target="_blank" rel="noopener noreferrer">Cotizar edición →</a></div></div>
-  </div></section>
-
-<section class="section plans" id="servicios-puntuales"><div class="section-inner"><div class="reveal"><h2 class="packages-title">¿Tienes un proyecto puntual?</h2></div><div class="project-quote reveal"><p>Podemos ayudarte a lanzar una campaña, producir un video, armar tu web o mejorar tu presencia en Google. También revisamos tu Instagram y te proponemos qué publicar.</p><a data-cta-id="proyecto_cotizar" class="text-link" data-wa-service="personalizado" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio.%20Me%20interesa%3A%20" target="_blank" rel="noopener noreferrer">Cotizar mi proyecto →</a></div>
-<article class="one-off reveal"><div><h3>4 piezas de contenido + campaña</h3></div><div><ul><li>Preparamos las piezas para mostrar tu oferta y gestionamos una campaña.</li><li>Te acompañamos hasta 15 días.</li></ul><a data-cta-id="proyecto_piezas_campana" class="btn btn-outline" data-wa-service="proyecto_150" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20el%20proyecto%20de%204%20piezas%20de%20contenido%20y%20una%20campa%C3%B1a." target="_blank" rel="noopener noreferrer">Cotizar piezas y campaña →</a></div></article>
-<article class="one-off reveal"><div><h3>Un video + 7 días de anuncios</h3></div><div><ul><li>Un video de hasta 60 segundos para mostrar tu oferta, con dos cambios incluidos.</li><li>Gestionamos los anuncios durante siete días.</li></ul><a data-cta-id="proyecto_video_campana" data-wa-service="proyecto_70" class="btn btn-outline" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20video%20con%207%20d%C3%ADas%20de%20anuncios." target="_blank" rel="noopener noreferrer">Cotizar video y campaña →</a></div></article>
-</div></section>
-
 <section class="section testimonial" id="testimonios">
       <div class="section-inner">
         <div class="reveal"><h2>Lo que dicen<br><em>los clientes</em></h2></div>
@@ -1450,8 +1416,47 @@ SOFTWARE.
 <section class="section workflow" id="proceso">
       <div class="aurora" aria-hidden="true"></div>
       <div class="section-inner">
-        <div class="reveal"><h2>Cómo empezamos</h2></div>
-                <div class="process-grid"><article><h3>Hablamos por WhatsApp</h3><p>Nos cuentas qué vendes y si tu prioridad es recibir consultas, pedidos o reservas.</p></article><article><h3>Recibes tu propuesta</h3><p>Ves qué vamos a hacer primero, cuánto cuesta y cuándo empezamos.</p></article><article><h3>Empezamos a trabajar</h3><p>Cuando apruebes la propuesta, agendamos la primera entrega.</p></article></div></div></section>
+        <div class="reveal"><h2>Cómo trabajamos contigo</h2></div>
+                <div class="process-grid"><article><h3>Hablamos por WhatsApp</h3><p>Elegimos contigo el objetivo que más importa ahora: consultas, pedidos o reservas.</p></article><article><h3>Recibes tu propuesta</h3><p>Te proponemos por dónde empezar, qué asumimos nosotros y cuánto cuesta.</p></article><article><h3>Empezamos a trabajar</h3><p>Acordamos la primera entrega y nos encargamos del trabajo que contrataste.</p></article></div></div></section>
+
+<section class="section branding-section" id="objetivo-marca" aria-labelledby="branding-title">
+  <div class="section-inner branding-panel">
+    <div>
+      <span class="eyebrow">Branding</span>
+      <h2 id="branding-title">Crea o renueva tu marca</h2>
+      <dl>
+        <dt>Vas a lanzar tu negocio</dt>
+        <dd>Define qué te distingue, cómo lo cuentas y cómo se ve tu marca desde el primer día.</dd>
+        <dt>Tu negocio creció</dt>
+        <dd>Pon tu imagen a la altura de lo que vendes antes de invertir en atraer más clientes.</dd>
+      </dl>
+      <a data-cta-id="branding_propuesta" class="btn" data-wa-service="branding" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20proyecto%20de%20branding.%20%C2%BFPodemos%20hablar%20sobre%20la%20identidad%20de%20mi%20negocio%3F" target="_blank" rel="noopener noreferrer">Cotizar mi proyecto de branding</a>
+    </div>
+    <div>
+      <h3>Qué te llevas</h3>
+      <ul>
+        <li><strong>Posicionamiento y tono de voz</strong> para explicar qué ofreces y por qué elegirte.</li>
+        <li><strong>Identidad visual</strong> con logotipo, colores y tipografías.</li>
+        <li><strong>Manual de marca</strong> para llevar la misma identidad a redes, web, empaques o piezas impresas.</li>
+      </ul>
+      <p>Cotizamos la identidad como un proyecto único.</p>
+    </div>
+  </div>
+</section>
+
+<details class="extra-services" id="servicios-adicionales">
+  <summary>Servicios para proyectos puntuales</summary>
+  <section class="section web" id="google-servicio"><div class="section-inner"><div class="reveal"><span class="eyebrow">SEO y presencia en Google</span><h2 id="presencia-google">Haz que sea fácil encontrarte en Google</h2><p class="services-lede">Si tus clientes te buscan por nombre o por zona, ponemos al día los horarios, la ubicación y el contacto para que puedan visitarte o escribirte.</p><a data-cta-id="google_cotizar" class="text-link" data-wa-service="google" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20mejorar%20la%20presencia%20de%20mi%20negocio%20en%20Google." target="_blank" rel="noopener noreferrer">Mejorar mi presencia en Google →</a></div></div></section>
+  <section class="section editing-section" id="edicion-video"><div class="section-inner reveal">
+    <h2>De tus grabaciones a un video listo para publicar</h2>
+    <div class="editing-card"><div><h3>Edición de video</h3></div>
+    <div><p>Envíanos tus grabaciones. Elegimos las tomas y ajustamos los cortes, el color y el sonido.</p><a data-cta-id="edicion_cotizar" data-wa-service="edicion" class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20la%20edici%C3%B3n%20de%20un%20video." target="_blank" rel="noopener noreferrer">Cotizar edición →</a><details class="scope-details" id="content-kit"><summary>¿Necesitas fotos o videos?</summary><p>Si ya grabaste, podemos editar tu material. Si necesitas fotos o videos nuevos, nosotros los hacemos.</p><a data-cta-id="servicios_produccion" data-wa-service="produccion" class="text-link" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20videos%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer">Cotizar producción audiovisual →</a></details></div></div>
+  </div></section>
+  <section class="section plans" id="servicios-puntuales"><div class="section-inner"><div class="reveal"><h2 class="packages-title">¿Tienes un proyecto puntual?</h2></div><div class="project-quote reveal"><p>Si ya tienes claro qué necesitas, podemos trabajar solo en esa pieza: lanzar una campaña, revisar tu Instagram o preparar el contenido de una promoción.</p><a data-cta-id="proyecto_cotizar" class="text-link" data-wa-service="personalizado" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio.%20Me%20interesa%3A%20" target="_blank" rel="noopener noreferrer">Cotizar mi proyecto →</a></div>
+<article class="one-off reveal"><div><h3>4 piezas de contenido + campaña</h3></div><div><ul><li>Preparamos las piezas para mostrar tu oferta y gestionamos una campaña.</li><li>Te acompañamos hasta 15 días.</li></ul><a data-cta-id="proyecto_piezas_campana" class="btn btn-outline" data-wa-service="proyecto_150" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20el%20proyecto%20de%204%20piezas%20de%20contenido%20y%20una%20campa%C3%B1a." target="_blank" rel="noopener noreferrer">Cotizar piezas y campaña →</a></div></article>
+<article class="one-off reveal"><div><h3>Un video + 7 días de anuncios</h3></div><div><ul><li>Un video de hasta 60 segundos para mostrar tu oferta, con dos cambios incluidos.</li><li>Gestionamos los anuncios durante siete días.</li></ul><a data-cta-id="proyecto_video_campana" data-wa-service="proyecto_70" class="btn btn-outline" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20video%20con%207%20d%C3%ADas%20de%20anuncios." target="_blank" rel="noopener noreferrer">Cotizar video y campaña →</a></div></article>
+</div></section>
+</details>
 
 <section class="section faq" id="faq">
       <div class="section-inner">
@@ -1633,6 +1638,17 @@ SOFTWARE.
       if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
     }), { threshold: .05, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+    const extraServices = document.getElementById('servicios-adicionales');
+    function revealExtraService() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && extraServices.contains(target) && !extraServices.open) {
+        extraServices.open = true;
+        requestAnimationFrame(() => target.scrollIntoView());
+      }
+    }
+    window.addEventListener('hashchange', revealExtraService);
+    revealExtraService();
 
     const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
     const currentSection = new IntersectionObserver(entries => entries.forEach(entry => {
