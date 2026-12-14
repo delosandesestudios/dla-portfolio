@@ -1567,10 +1567,10 @@ SOFTWARE.
     const quoteForm = document.getElementById('cotizar');
     const quoteBusiness = document.getElementById('quote-business');
     const quoteRequests = new Map([
-      ['redes', 'gestión de redes'],
-      ['ads', 'anuncios en Meta'],
-      ['web', 'una web, menú o catálogo'],
-      ['branding', 'branding']
+      ['redes', 'delegar la gestión de mis redes'],
+      ['ads', 'atraer clientes con anuncios en Meta'],
+      ['web', 'crear una web, un menú digital o un catálogo'],
+      ['branding', 'definir la identidad de mi marca']
     ]);
 
     quoteBusiness.addEventListener('input', () => quoteBusiness.setCustomValidity(''));
@@ -1584,7 +1584,7 @@ SOFTWARE.
         return;
       }
       if (!request) return;
-      const message = `Hola, DLA. Quiero cotizar ${request} para ${business}.`;
+      const message = `Hola, DLA. Quiero cotizar un servicio para ${business}. Me interesa ${request}.`;
       window.dlaTrackWhatsApp?.('contacto');
       window.location.assign(waBase + encodeURIComponent(message));
     });
