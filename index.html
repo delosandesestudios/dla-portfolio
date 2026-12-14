@@ -1242,6 +1242,53 @@ SOFTWARE.
 .analytics-actions button{min-height:44px;padding:6px 10px;cursor:pointer;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;white-space:normal;}
 @media(max-width:600px){.analytics-choice{flex-direction:column;align-items:center;gap:6px;text-align:center;}.analytics-actions{width:100%;justify-content:center;}.analytics-actions button{flex:1;}}
 </style>
+<style id="frontend-stability">
+/* Keep approved typography and palette; use normal flow for content. */
+.reveal,.reveal.is-visible { opacity:1; transform:none; transition-delay:0s!important; }
+.hero .hero-inner > * { animation:none; opacity:1; }
+.service,.web-card,.plan,.one-off,.editing-card { min-width:0; overflow-wrap:anywhere; }
+.service:hover,.service:focus-within,.web-card:hover { transform:none; }
+.service::after { pointer-events:none; }
+.service .text-link,.plan .btn,.case-buy,.web-links .btn { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.carousel-shell { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:8px; width:min(1180px,100%); margin:auto; padding:0 8px; }
+.carousel-shell .carousel-arrow { display:grid; position:static; transform:none; width:44px; height:44px; flex:none; opacity:1; }
+.carousel-shell .carousel-arrow:hover,.carousel-shell .carousel-arrow:focus-visible,.carousel-shell .carousel-arrow:active { transform:none; }
+.carousel-shell .carousel-arrow:disabled { opacity:.35; cursor:default; }
+.bubble-track { overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; touch-action:auto; padding:10px 3px 12px; scrollbar-width:thin; }
+.bubble-track.is-dragging { scroll-snap-type:none; cursor:grabbing; }
+.bubble-row { animation:none!important; transform:none!important; transition:none!important; will-change:auto; }
+.bubble-set { padding:0 4px; align-items:flex-start; }
+.collab-link { scroll-snap-align:start; flex:0 0 auto; }
+.collab-link:hover .collab-bubble,.collab-bubble:hover { transform:none; }
+.project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; justify-content:stretch; gap:16px; min-height:0; perspective:none; transition:none; width:100%; }
+.project-grid .case-card,.project-grid .case-card.is-active { position:relative; display:flex; flex-direction:column; width:100%; min-width:0; min-height:0; height:auto; transform:none; opacity:1; filter:none; animation:none; z-index:auto; transition:none; cursor:default; }
+.project-grid .case-card:hover { transform:none; }
+.project-grid .case-card::before { animation:none; pointer-events:none; }
+.project-grid .case-card::after { pointer-events:none; }
+.project-grid .case-card .case-content { flex:1; min-width:0; display:flex; flex-direction:column; overflow-wrap:anywhere; }
+.project-grid .case-card .case-content::after { display:none; }
+.project-grid .case-content h3 { line-height:1.1; }
+.project-grid .case-actions { margin-top:auto; padding-top:16px; }
+.project-grid .case-art { display:none; }
+.project-grid .case-top { min-height:205px; }
+.project-grid .case-top--compact { min-height:148px; }
+.mobile-quote { display:none; }
+.nav .nav-quote { white-space:nowrap; }
+@media(max-width:900px){
+  .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px){
+  .project-grid { grid-template-columns:1fr; gap:16px; }
+  .carousel-shell { grid-template-columns:44px minmax(0,1fr) 44px; gap:4px; padding:0 4px; }
+  .topbar { gap:8px; padding-inline:12px; }
+  .topbar .brand small { display:none; }
+  .mobile-quote { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin-left:auto; padding:6px 9px; font-size:12px; font-weight:700; border:1px solid currentColor; border-radius:999px; white-space:nowrap; }
+  .topbar .menu { flex:none; min-width:44px; min-height:44px; }
+}
+@media(max-width:360px){.mobile-quote{font-size:11px;padding-inline:6px;}}
+a:focus-visible,button:focus-visible,summary:focus-visible,.bubble-track:focus-visible { outline:2px solid var(--lilac-deep); outline-offset:3px; }
+.uiverse-wa .hoverEffect span { animation:none; }
+</style>
 </head>
 
 <body>
@@ -1299,9 +1346,10 @@ SOFTWARE.
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#como-trabajamos">Opciones y precios</a>
       <a href="#web">Web</a>
-      <a data-wa-service="general" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Cotizar por WhatsApp →</a>
+      <a class="nav-quote" data-wa-service="general" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Cotizar por WhatsApp →</a>
       <label class="theme-switch" title="Cambiar modo de color"><input id="themeToggle" type="checkbox" aria-label="Activar modo oscuro"><span class="slider round"><span class="sun-moon"><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg><svg class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg></span><span class="stars"><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg><svg class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10,0 10 C 10 10,10 10,10 20 C 10 10,10 10,20 10 C 10 10,10 10,10 0 C 10 10,10 10,0 10 Z"></path></svg></span></span></label>
     </nav>
+    <a class="mobile-quote" data-wa-service="flotante" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">Cotizar por WhatsApp</a>
     <button class="menu" id="menuButton" type="button" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </header>
 
@@ -1309,7 +1357,7 @@ SOFTWARE.
   <main>
     <section class="hero" id="inicio">
       <div class="aurora" aria-hidden="true"></div>
-      <div class="hero-inner" data-parallax="0.12" data-parallax-fade="1">
+      <div class="hero-inner">
         <div class="hero-mark"><img class="logo-eye" src="/images/logo-original.png" alt="Logo de De los Andes Estudio" width="900" height="558" fetchpriority="high"></div>
         <p class="eyebrow">• Estudio creativo · San Cristóbal</p>
         <h1>Tu negocio tiene potencial.<br><em>Hagamos que más personas lo conozcan.</em></h1>
@@ -1326,8 +1374,8 @@ SOFTWARE.
         <p class="trusted-line">Clientes y colaboraciones de DLA</p>
       </div>
       <div class="carousel-shell">
-        <button class="carousel-arrow" id="prevCollaborations" type="button" aria-label="Ver marcas anteriores">←</button>
-        <div class="bubble-track" aria-label="Marcas con las que hemos colaborado">
+        <button class="carousel-arrow" id="prevCollaborations" type="button" aria-controls="collaborationsTrack" aria-label="Ver marcas anteriores">←</button>
+        <div class="bubble-track" id="collaborationsTrack" tabindex="0" role="region" aria-label="Marcas con las que hemos colaborado, desplazamiento horizontal">
         <div class="bubble-row" id="bubbleRow">
           <div class="bubble-set" aria-hidden="false">
             <a class="collab-link" href="https://www.instagram.com/p/DYVg4rgR1LC/" target="_blank" rel="noreferrer" aria-label="Ver caso de éxito de Burbu Fresh"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-burbufreshsc.jpg" alt="Logo de Burbu Fresh"></span><span class="collab-name">Burbu Fresh</span></a>
@@ -1344,23 +1392,9 @@ SOFTWARE.
             <a class="collab-link" href="https://www.instagram.com/monchis_vipsc/" target="_blank" rel="noreferrer" aria-label="Monchis"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/monchis_vipsc.jpg" alt="Logo de Monchis"></span><span class="collab-name">Monchis</span></a><a class="collab-link" href="https://www.asoretatachira.com/" target="_blank" rel="noreferrer" aria-label="ASORETA Táchira"><span class="collab-bubble collab-bubble--photo collab-asoreta"><img loading="lazy" decoding="async" src="/images/ig/actual-asoreta.tachira.jpg" alt="Logo de ASORETA Táchira"></span><span class="collab-name">ASORETA Táchira</span></a><a class="collab-link" href="https://www.instagram.com/p/DbrKlGyhD3l/" target="_blank" rel="noreferrer" aria-label="Digiprint"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/digiprint-ig.jpg" alt="Logo de Digiprint"></span><span class="collab-name">Digiprint</span></a>
           <a class="collab-link" href="https://www.instagram.com/delosandesestudio/reel/DfCRoBmxqpA/" target="_blank" rel="noreferrer" aria-label="Nestlé: evento con Miguel Brasas"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-nestle.jpg" alt="Logo de Nestlé"></span><span class="collab-name">Nestlé · evento</span></a>
           </div>
-          <div class="bubble-set" aria-hidden="true">
-            <a class="collab-link" href="https://www.instagram.com/p/DYVg4rgR1LC/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-burbufreshsc.jpg"></span><span class="collab-name">Burbu Fresh</span></a>
-            <a class="collab-link" href="https://www.instagram.com/reel/DchrAdQxbfP/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-miguelbrasas_.jpg"></span><span class="collab-name">Miguel Brasas</span></a>
-            <a class="collab-link" href="https://www.instagram.com/elestablosc/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-elestablosc.jpg"></span><span class="collab-name">El Establo</span></a>
-            <a class="collab-link" href="https://www.instagram.com/reel/DZD8E2Xp9Zf/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble bubble-lilac"><img loading="lazy" decoding="async" src="/images/logo-primos-cafe.png"></span><span class="collab-name">Primos Café</span></a>
-            <a class="collab-link" href="https://www.instagram.com/reel/DcbA2MlxEqH/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-entrecortes.ve.jpg"></span><span class="collab-name">EntreCortes</span></a>
-            <a class="collab-link" href="https://www.instagram.com/reel/Dd4xZtcTHE4/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/enigma-ig.jpg"></span><span class="collab-name">Enigma Café</span></a>
-            <a class="collab-link" href="https://www.instagram.com/p/DcCBXRuuxOT/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-kobayashi_sc.jpg"></span><span class="collab-name">Kobayashi</span></a>
-            <a class="collab-link" href="https://www.instagram.com/giniplay/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/giniplay-ig.jpg"></span><span class="collab-name">Gini</span></a>
-            <a class="collab-link" href="https://www.instagram.com/p/Ddw5Y5ghXLk/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/estanciaparamillosc.jpg"></span><span class="collab-name">Estancia Paramillo</span></a>
-            <a class="collab-link" href="https://www.instagram.com/kokuyo_ve/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/kokuyo_ve.jpg"></span><span class="collab-name">Kokuyo</span></a>
-            <a class="collab-link" href="https://www.instagram.com/ahumadores.nomadas/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/ahumadores.nomadas.jpg"></span><span class="collab-name">Ahumadores Nómadas</span></a>
-            <a class="collab-link" href="https://www.instagram.com/monchis_vipsc/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/monchis_vipsc.jpg"></span><span class="collab-name">Monchis</span></a><a class="collab-link" href="https://www.asoretatachira.com/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo collab-asoreta"><img loading="lazy" decoding="async" src="/images/ig/actual-asoreta.tachira.jpg"></span><span class="collab-name">ASORETA Táchira</span></a><a class="collab-link" href="https://www.instagram.com/p/DbrKlGyhD3l/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/digiprint-ig.jpg"></span><span class="collab-name">Digiprint</span></a>
-          <a class="collab-link" href="https://www.instagram.com/delosandesestudio/reel/DfCRoBmxqpA/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><span class="collab-bubble collab-bubble--photo"><img loading="lazy" decoding="async" src="/images/ig/actual-nestle.jpg"></span><span class="collab-name">Nestlé · evento</span></a>
-          </div>
+          
         </div></div>
-      <button class="carousel-arrow" id="nextCollaborations" type="button" aria-label="Ver marcas siguientes">→</button>
+      <button class="carousel-arrow" id="nextCollaborations" type="button" aria-controls="collaborationsTrack" aria-label="Ver marcas siguientes">→</button>
       </div>
     </section>
 
@@ -1391,14 +1425,9 @@ SOFTWARE.
           <article class="case-card reveal" id="caso-establo">
             <div class="case-top case-top--establo case-top--foto"><img class="case-foto" src="/images/fotos/establo-banner.jpg?v=3" alt="Cortes de carne jugosa servidos en El Establo" loading="lazy" decoding="async" width="670" height="343"><span class="case-art" data-parallax="0.08">EL<br>ESTABLO</span><span class="case-number">03</span></div>
             <div class="case-content"><span class="case-category">El Establo</span><h3>Publicidad y contenido para El Establo</h3><p class="case-brief"><strong>Necesidad:</strong> dar a conocer la oferta de almuerzos entre semana, además de la parrilla.</p><p class="case-brief"><strong>Enfoque y ejecución:</strong> combinamos contenido y publicidad para comunicar las distintas opciones de visita al restaurante.</p><p class="case-result"><strong>2.138 visitas al perfil de Instagram</strong> registradas por la campaña del 22 de julio al 20 de agosto. La cifra mide visitas al perfil, no ventas ni reservas.</p><div class="case-actions"><a data-wa-service="meta_ads" class="case-buy" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20anunciar%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero anunciar mi negocio →</a></div></div></article>
-          <div class="project-arrows">
-            <button class="project-control" id="projectPrev" type="button" aria-label="Proyecto anterior">‹</button>
-            <button class="project-control" id="projectNext" type="button" aria-label="Proyecto siguiente">›</button>
-          </div>
+          
         </div>
-        <div class="project-controls" aria-label="Controles del portafolio">
-          <div class="project-dots" id="projectDots" aria-label="Seleccionar proyecto"></div>
-        </div>
+        
       </div>
         <div class="reel-strip reveal">
           <h3 class="reel-strip-title">Ediciones recientes</h3>
@@ -1537,7 +1566,7 @@ SOFTWARE.
 
   
   <!-- Cotización directa por WhatsApp. -->
-  <button class="float float-talk uiverse-wa" id="talkButton" type="button"><span class="uiverse-label">Cotizar por WhatsApp</span><span class="hoverEffect" aria-hidden="true"><span></span></span></button>
+  
 
   <script>
     const BURGER = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -1545,7 +1574,6 @@ SOFTWARE.
     const nav = document.getElementById('nav');
     const menuButton = document.getElementById('menuButton');
     const themeToggle = document.getElementById('themeToggle');
-    const talkButton = document.getElementById('talkButton');
 
     window.addEventListener('scroll', () => {
       const isScrolled = window.scrollY > 60;
@@ -1584,35 +1612,8 @@ SOFTWARE.
       menuButton.innerHTML = BURGER;
     }));
 
-    var waBase = 'https://wa.me/584247817241?text=';
-    var waGeneric = encodeURIComponent('Hola, DLA. Quiero una propuesta para mi negocio.');
-    talkButton.addEventListener('click', () => {
-      window.dlaTrackWhatsApp?.('flotante');
-    window.open(waBase + waGeneric, '_blank', 'noopener,noreferrer');
-    });
-    let floatFrame = false;
-    function placeFloatingCTA() {
-      const r = talkButton.getBoundingClientRect();
-      const collision = [...document.querySelectorAll('main a, main button, main summary, .project-control, footer a')].some(el => {
-        const b = el.getBoundingClientRect();
-        return b.width && b.height && b.left < r.right + 8 && b.right > r.left - 8 && b.top < r.bottom + 8 && b.bottom > r.top - 8;
-      });
-      const blocked = collision || nav.classList.contains('open');
-      talkButton.classList.toggle('is-obstructing', blocked);
-      talkButton.tabIndex = blocked ? -1 : 0;
-      talkButton.setAttribute('aria-hidden', String(blocked));
-      floatFrame = false;
-    }
-    function queueFloatingCTA() { if (!floatFrame) { floatFrame = true; requestAnimationFrame(placeFloatingCTA); } }
-    addEventListener('scroll', queueFloatingCTA, {passive:true});
-    addEventListener('resize', queueFloatingCTA);
-    document.addEventListener('click', queueFloatingCTA);
-    addEventListener('load', queueFloatingCTA);
-    document.querySelectorAll('.reveal').forEach((element, index) => element.style.transitionDelay = `${Math.min(index * 45, 240)}ms`);
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-    }), { threshold: .05, rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    // Content is visible immediately; no per-card scroll animation or collision polling.
+
 
     const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
     const currentSection = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -1625,202 +1626,58 @@ SOFTWARE.
     }), { rootMargin: '-35% 0px -55% 0px' });
     ['servicios', 'portafolio', 'proceso', 'como-trabajamos', 'web', 'contacto'].forEach(id => { const section = document.getElementById(id); if (section) currentSection.observe(section); });
 
-    const projectGrid = document.querySelector('.project-grid');
-    const projectCards = [...document.querySelectorAll('.project-grid .case-card')];
-    const projectDots = document.getElementById('projectDots');
-    const projectPrev = document.getElementById('projectPrev');
-
-    // Parpadeo del ojo al tocar (en móvil no hay hover)
-    var heroMark = document.querySelector('.hero-mark');
-    if (heroMark) heroMark.addEventListener('click', function () {
-      heroMark.classList.remove('blink');
-      void heroMark.offsetWidth;
-      heroMark.classList.add('blink');
-    });
-    const projectNext = document.getElementById('projectNext');
-    let activeProject = 0;
-
-    projectCards.forEach((_, index) => {
-      const dot = document.createElement('button');
-      dot.className = 'project-dot';
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `Ver proyecto ${index + 1}`);
-      dot.addEventListener('click', () => setActiveProject(index));
-      projectDots.appendChild(dot);
-    });
-
-    function setActiveProject(nextIndex) {
-      activeProject = (nextIndex + projectCards.length) % projectCards.length;
-      projectCards.forEach((card, index) => {
-        let offset = index - activeProject;
-        if (offset > projectCards.length / 2) offset -= projectCards.length;
-        if (offset < -projectCards.length / 2) offset += projectCards.length;
-        card.style.setProperty('--offset', offset);
-        card.classList.toggle('is-active', offset === 0);
-        card.classList.toggle('is-near', Math.abs(offset) === 1);
-        card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
-        card.inert = offset !== 0;
-      });
-      [...projectDots.children].forEach((dot, index) => {
-        dot.classList.toggle('is-active', index === activeProject);
-        dot.setAttribute('aria-current', index === activeProject ? 'true' : 'false');
-      });
-      updateProjectGridHeight();
-    }
-    // El carrusel mide exactamente la altura de la tarjeta activa: las tarjetas
-    // nunca sobresalen sobre el título ni tapan lo que viene después.
-    function updateProjectGridHeight() {
-      const activeCard = projectCards[activeProject];
-      if (!activeCard) return;
-      projectGrid.style.minHeight = Math.ceil(activeCard.getBoundingClientRect().height / (parseFloat(getComputedStyle(projectCards[activeProject]).getPropertyValue('--card-scale')) || 1)) + 'px';
-    }
-    window.addEventListener('resize', updateProjectGridHeight);
-    if (window.ResizeObserver) { const projectRO = new ResizeObserver(updateProjectGridHeight); projectCards.forEach(card => projectRO.observe(card)); }
-    projectPrev.addEventListener('click', () => setActiveProject(activeProject - 1));
-    projectNext.addEventListener('click', () => setActiveProject(activeProject + 1));
-    // La tarjeta conduce a la misma cotización que su único botón.
-    projectCards.forEach((card, index) => card.addEventListener('click', event => {
-      if (event.target.closest('a, button') || index !== activeProject) return;
-      const quote = card.querySelector('.case-buy');
-      if (quote) {
-      window.dlaTrackWhatsApp?.(quote.dataset.waService || 'portafolio');
-      window.open(quote.href, '_blank', 'noopener,noreferrer');
-    }
-    }));
-    setActiveProject(0);
-
-    let projectTouchStartX = null;
-    let projectSwipeInProgress = false;
-    projectGrid.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'touch') projectTouchStartX = event.clientX;
-    });
-    projectGrid.addEventListener('pointerup', event => {
-      if (projectTouchStartX === null) return;
-      const distance = event.clientX - projectTouchStartX;
-      if (Math.abs(distance) > 45) {
-        setActiveProject(activeProject + (distance < 0 ? 1 : -1));
-        projectSwipeInProgress = true;
-        setTimeout(() => { projectSwipeInProgress = false; }, 80);
-      }
-      projectTouchStartX = null;
-    });
-    projectGrid.addEventListener('pointercancel', () => { projectTouchStartX = null; });
-    projectGrid.addEventListener('click', event => {
-      if (projectSwipeInProgress) { event.preventDefault(); event.stopPropagation(); }
-    }, true);
-
-    // Arrastre manual: pausa el autoplay, permite mover en ambos sentidos y lo reanuda desde la nueva posición.
-    const bubbleTrack = document.querySelector('.bubble-track');
-    const bubbleRow = document.querySelector('.bubble-row');
+    // Project cards use normal document flow; only their explicit links navigate.
+    // Native horizontal scrolling: no CSS transform loop, wheel interception or duplicate cards.
+    const bubbleTrack = document.getElementById('collaborationsTrack');
     const prevCollaborations = document.getElementById('prevCollaborations');
     const nextCollaborations = document.getElementById('nextCollaborations');
-    let dragStartX = null;
-    let rowStartX = 0;
-    let hasDragged = false;
-    let blockNextClick = false;
-    let dragActivo = false;
-    const marqueeDuration = 110;
-
-    function moveCarousel(direction) {
-      const loopWidth = bubbleRow.scrollWidth / 2;
-      const current = currentTransformX(bubbleRow);
-      const firstLogo = bubbleRow.querySelector('.collab-link');
-      const step = firstLogo ? firstLogo.getBoundingClientRect().width + 16 : 176;
-      let target = current + (direction * step);
-      if (loopWidth > 0) target = -(((-target % loopWidth) + loopWidth) % loopWidth);
-      const progress = loopWidth > 0 ? (-target / loopWidth) : 0;
-      bubbleRow.style.animationPlayState = 'paused';
-      bubbleRow.style.animation = 'none';
-      bubbleRow.style.transform = `translate3d(${current}px, 0, 0)`;
-      bubbleRow.offsetWidth;
-      bubbleRow.classList.add('is-nudging');
-      requestAnimationFrame(() => bubbleRow.style.transform = `translate3d(${target}px, 0, 0)`);
-      setTimeout(() => {
-        bubbleRow.classList.remove('is-nudging');
-        bubbleRow.style.transform = '';
-        bubbleRow.style.animation = `collaborationsMarquee ${marqueeDuration}s linear infinite`;
-        bubbleRow.style.animationDelay = `-${progress * marqueeDuration}s`;
-        bubbleRow.style.animationPlayState = '';
-      }, 700);
-    }
-
-    prevCollaborations.addEventListener('click', () => moveCarousel(1));
-    nextCollaborations.addEventListener('click', () => moveCarousel(-1));
-
-    // Rueda del mouse / touchpad: desplaza el carrusel horizontalmente
-    let wheelCooldown = 0;
-    bubbleTrack.addEventListener('wheel', event => {
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      if (Math.abs(delta) < 8) return;
-      event.preventDefault();
-      const now = Date.now();
-      if (now - wheelCooldown < 220) return;
-      wheelCooldown = now;
-      moveCarousel(delta > 0 ? -1 : 1);
-    }, { passive: false });
-
-    function currentTransformX(element) {
-      const transform = getComputedStyle(element).transform;
-      if (!transform || transform === 'none') return 0;
-      return Number(transform.match(/matrix.*\((.+)\)/)?.[1].split(',')[4]) || 0;
-    }
-
-    const collabSection = document.querySelector('.collaborations');
-    collabSection.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'mouse' && event.button !== 0) return;
-      dragStartX = event.clientX;
-      rowStartX = currentTransformX(bubbleRow);
-      hasDragged = false;
-      dragActivo = false;
-      bubbleRow.style.animationPlayState = 'paused'; // pausa al tocar la sección: permite apuntar y hacer click
-    });
-
-    function trackMove(event) {
-      if (dragStartX === null) return;
-      const distance = event.clientX - dragStartX;
-      if (!dragActivo) {
-        if (Math.abs(distance) <= 5) return;
-        dragActivo = true;
-        try { event.target.setPointerCapture(event.pointerId); } catch (e) {}
-        bubbleTrack.classList.add('is-dragging');
+    if (bubbleTrack && prevCollaborations && nextCollaborations) {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      function updateArrows() {
+        const max = Math.max(0, bubbleTrack.scrollWidth - bubbleTrack.clientWidth);
+        prevCollaborations.disabled = bubbleTrack.scrollLeft <= 2;
+        nextCollaborations.disabled = bubbleTrack.scrollLeft >= max - 2;
       }
-      hasDragged = true;
-      bubbleRow.style.animation = 'none';
-      bubbleRow.style.transform = `translate3d(${rowStartX + distance}px, 0, 0)`;
+      function moveLogos(direction) {
+        const first = bubbleTrack.querySelector('.collab-link');
+        const set = bubbleTrack.querySelector('.bubble-set');
+        const step = (first?.offsetWidth || 146) + (parseFloat(getComputedStyle(set).columnGap) || 0);
+        bubbleTrack.scrollBy({left: direction * step, behavior: reduced.matches ? 'auto' : 'smooth'});
+      }
+      prevCollaborations.addEventListener('click',()=>moveLogos(-1));
+      nextCollaborations.addEventListener('click',()=>moveLogos(1));
+      bubbleTrack.addEventListener('scroll',updateArrows,{passive:true});
+      window.addEventListener('resize',updateArrows,{passive:true});
+      if (window.ResizeObserver) new ResizeObserver(updateArrows).observe(bubbleTrack);
+      let drag = null, suppressUntil = 0;
+      bubbleTrack.addEventListener('pointerdown',e=>{
+        if(e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:bubbleTrack.scrollLeft,active:false};
+      });
+      bubbleTrack.addEventListener('pointermove',e=>{
+        if(!drag || drag.id !== e.pointerId || !(e.buttons & 1)) return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+        if(!drag.active && (Math.abs(dx)<7 || Math.abs(dx)<Math.abs(dy))) return;
+        if(!drag.active){drag.active=true;bubbleTrack.classList.add('is-dragging');bubbleTrack.setPointerCapture(e.pointerId);}
+        bubbleTrack.scrollLeft=drag.left-dx;
+        e.preventDefault();
+      });
+      function endDrag(e){
+        if(!drag || drag.id !== e.pointerId) return;
+        if(drag.active){suppressUntil=Date.now()+350;bubbleTrack.classList.remove('is-dragging');}
+        drag=null;
+        if(bubbleTrack.hasPointerCapture(e.pointerId))bubbleTrack.releasePointerCapture(e.pointerId);
+        updateArrows();
+      }
+      bubbleTrack.addEventListener('pointerup',endDrag);
+      bubbleTrack.addEventListener('pointercancel',endDrag);
+      bubbleTrack.addEventListener('lostpointercapture',endDrag);
+      bubbleTrack.addEventListener('pointerleave',e=>{if(drag && !drag.active)endDrag(e);});
+      bubbleTrack.addEventListener('dragstart',e=>e.preventDefault());
+      bubbleTrack.addEventListener('click',e=>{if(Date.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
+      updateArrows();
     }
-    bubbleTrack.addEventListener('pointermove', trackMove);
-    collabSection.addEventListener('pointermove', trackMove);
 
-    function finishDrag(event) {
-      if (dragStartX === null) return;
-      const startX = dragStartX;
-      dragStartX = null;
-      if (!dragActivo) { // fue un toque: la franja queda quieta un momento para apuntar
-        setTimeout(() => { bubbleRow.style.animationPlayState = ''; }, 1200);
-        return;
-      }
-      dragActivo = false;
-      const endX = event.clientX;
-      const loop = bubbleRow.scrollWidth / 2;
-      let position = rowStartX + (endX - startX);
-      if (loop > 0) position = -(((-position % loop) + loop) % loop);
-      const progress = loop > 0 ? (-position / loop) : 0;
-      bubbleRow.style.transform = '';
-      bubbleRow.style.animation = `collaborationsMarquee ${marqueeDuration}s linear infinite`;
-      bubbleRow.style.animationDelay = `-${progress * marqueeDuration}s`;
-      bubbleRow.style.animationPlayState = '';
-      bubbleTrack.classList.remove('is-dragging');
-      if (event.pointerId !== undefined && bubbleTrack.hasPointerCapture(event.pointerId)) bubbleTrack.releasePointerCapture(event.pointerId);
-      if (hasDragged) {
-        blockNextClick = true;
-        setTimeout(() => { blockNextClick = false; }, 80);
-      }
-    }
-    collabSection.addEventListener('pointerup', finishDrag);
-    collabSection.addEventListener('pointercancel', finishDrag);
-    bubbleTrack.addEventListener('click', event => {
-      if (blockNextClick) { event.preventDefault(); event.stopPropagation(); }
-    }, true);
 
 
 
