@@ -795,11 +795,19 @@
     .services .service-kicker { line-height: 1.5; }
     .services .text-link { min-height: 44px; }
     .contact-copy > p { font-size: 16px; max-width: 480px; }
-    .contact-next { position: relative; z-index: 1; padding: 28px; border: 1px solid rgba(200,189,223,.25); border-radius: 16px; }
-    .contact-next h3 { font-size: 26px; margin: 0 0 20px; }
-    .contact-next ol { padding-left: 22px; color: #ddd4eb; font-size: 16px; line-height: 1.65; }
-    .contact-next li + li { margin-top: 16px; }
-    .contact-next p { font-size: 14px; color: #c8bddf; }
+    .contact-copy, .contact-quote { position: relative; z-index: 1; }
+    .contact-quote { min-width: 0; }
+    .quote-options { min-width: 0; padding: 0; margin: 0 0 22px; border: 0; }
+    .quote-options legend, .contact-quote > label { display: block; padding: 0; margin-bottom: 10px; font-weight: 700; }
+    .quote-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quote-chip { position: relative; display: inline-flex; max-width: 100%; cursor: pointer; }
+    .quote-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .quote-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #b7a8c5; border-radius: 22px; color: #f3edf9; font-size: 15px; }
+    .quote-chip:hover span { background: #3a2b46; }
+    .quote-chip input:checked + span { background: #ebd9ff; border-color: #ebd9ff; color: #271733; }
+    .quote-chip input:focus-visible + span, .quote-business:focus-visible, .quote-submit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .quote-business { display: block; box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #b7a8c5; border-radius: 8px; background: #21192a; color: #fff; font: inherit; font-size: 16px; }
+    .contact-quote .quote-submit { max-width: 100%; margin-top: 16px; white-space: normal; text-align: left; cursor: pointer; }
     .float-talk { min-height: 44px; }
     .hero h1 { font-size: clamp(48px, 6.6vw, 88px); }
     .hero h1 em { white-space: normal; }
@@ -831,8 +839,7 @@
     .services .service-kicker { color: #452b61; opacity: 1; }
     .services .service .text-link + .text-link { color: #403747; opacity: 1; font-size: 14px; }
     .kit .plan p, .kit .plan ul, .plans .plan p, .plans .plan ul,
-    .plans .plans-note, .contact .contact-copy > p, .contact .contact-next p,
-    .contact .contact-next ol { color: #f3edf9; opacity: 1; }
+    .plans .plans-note, .contact .contact-copy > p { color: #f3edf9; opacity: 1; }
     .kit .plan.featured p, .kit .plan.featured ul,
     .plans .plan.featured p, .plans .plan.featured ul { color: #23192f; opacity: 1; }
     body.dark-mode .hero .lede, body.dark-mode .services .services-lede,
@@ -1518,13 +1525,35 @@ SOFTWARE.
 
 
   <div aria-hidden="true" class="fade-sep" style="height: clamp(18px, 2vw, 26px); --sep-from:var(--paper);--sep-to:#0b0b0b"></div>
-<section class="section contact" id="contacto"><div class="aurora aurora--noche" aria-hidden="true"></div><div class="contact-copy reveal"><span class="eyebrow">Tu siguiente paso</span><h2>Empecemos con<em>tu negocio.</em></h2><p>Cuéntanos qué vendes y qué quieres lograr. Te proponemos un plan o un proyecto para empezar.</p><div class="actions"><a data-wa-service="contacto" class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20atraer%20m%C3%A1s%20clientes%20a%20mi%20negocio." rel="noopener noreferrer" target="_blank">Quiero una propuesta hoy →</a></div><p class="contact-note">Conversamos por WhatsApp y te enviamos una propuesta con precio y fechas.</p><div class="contact-details"><a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a><span>San Cristóbal · Venezuela</span></div></div><div class="contact-next reveal"><h3>Para preparar tu propuesta</h3><ol><li>Cuéntanos qué vendes y dónde opera tu negocio.</li><li>Dinos qué quieres lograr: más consultas, delegar redes o mejorar tu presencia digital.</li><li>Si tienes redes o una web, compártenos el enlace.</li></ol><p>Te orientamos sobre el servicio que mejor encaja con tu necesidad.</p></div></section>
+<section class="section contact" id="contacto" aria-labelledby="contact-title">
+  <div class="aurora aurora--noche" aria-hidden="true"></div>
+  <div class="contact-copy">
+    <h2 id="contact-title">Cotiza por WhatsApp</h2>
+    <p>Elige un servicio y escribe tu @ o el nombre de tu negocio. El mensaje ya va listo.</p>
+    <div class="contact-details"><a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a><span>San Cristóbal, Venezuela</span></div>
+  </div>
+  <form class="contact-quote" id="cotizar" hidden>
+    <fieldset class="quote-options">
+      <legend>¿Qué necesitas?</legend>
+      <div class="quote-chips">
+        <label class="quote-chip"><input type="radio" name="service" value="redes" required><span>Delegar redes</span></label>
+        <label class="quote-chip"><input type="radio" name="service" value="ads" required><span>Atraer clientes con Ads</span></label>
+        <label class="quote-chip"><input type="radio" name="service" value="web" required><span>Crear mi web/menú</span></label>
+        <label class="quote-chip"><input type="radio" name="service" value="branding" required><span>Identidad de marca</span></label>
+      </div>
+    </fieldset>
+    <label for="quote-business">Tu @ de Instagram o nombre del negocio</label>
+    <input class="quote-business" id="quote-business" name="business" type="text" maxlength="80" required>
+    <button class="btn quote-submit" type="submit">Enviar y cotizar por WhatsApp →</button>
+  </form>
+  <noscript><a class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20servicio%20para%20mi%20negocio.">Cotizar por WhatsApp</a></noscript>
+</section>
   </main>
 
 
-  <section class="pre-footer" aria-label="Empecemos con tu negocio">
-    <a data-wa-service="general" class="footer-cta" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20una%20propuesta%20para%20mi%20negocio." rel="noopener noreferrer" target="_blank">
-      <span class="footer-cta-text">Empecemos con<em>tu negocio.</em></span>
+  <section class="pre-footer" aria-label="Cotizar un proyecto">
+    <a class="footer-cta" href="#contacto">
+      <span class="footer-cta-text">Cotizar un<em>proyecto</em></span>
       <span class="footer-cta-arrow" aria-hidden="true">→</span>
     </a>
   </section>
@@ -1610,6 +1639,31 @@ SOFTWARE.
       window.dlaTrackWhatsApp?.('flotante');
     window.open(waBase + waGeneric, '_blank', 'noopener,noreferrer');
     });
+    const quoteForm = document.getElementById('cotizar');
+    const quoteBusiness = document.getElementById('quote-business');
+    const quoteRequests = new Map([
+      ['redes', 'delegar la gestión de mis redes'],
+      ['ads', 'atraer clientes con anuncios en Meta'],
+      ['web', 'crear una web o un menú digital'],
+      ['branding', 'definir la identidad de mi marca']
+    ]);
+
+    quoteBusiness.addEventListener('input', () => quoteBusiness.setCustomValidity(''));
+    quoteForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const request = quoteRequests.get(new FormData(quoteForm).get('service'));
+      const business = quoteBusiness.value.trim();
+      if (!business) {
+        quoteBusiness.setCustomValidity('Escribe tu @ de Instagram o el nombre de tu negocio.');
+        quoteBusiness.reportValidity();
+        return;
+      }
+      if (!request) return;
+      const message = `Hola, DLA. Quiero cotizar un servicio para ${business}. Me interesa ${request}.`;
+      window.dlaTrackWhatsApp?.('contacto');
+      window.location.assign(waBase + encodeURIComponent(message));
+    });
+    quoteForm.hidden = false;
     document.querySelectorAll('.reveal').forEach(element => {
       if (element.matches('.service,.plan,.web-card,.one-off,.editing-card,.case-card')) element.classList.add('is-visible');
       else element.style.transitionDelay = '0ms';
