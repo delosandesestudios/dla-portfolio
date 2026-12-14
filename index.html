@@ -796,6 +796,10 @@
     .services .text-link { min-height: 44px; }
     .contact-copy > p { font-size: 16px; max-width: 480px; }
     .contact-copy, .contact-quote { position: relative; z-index: 1; }
+    #contacto { gap: 24px clamp(32px, 6vw, 88px); padding-block: clamp(34px, 5vw, 64px); }
+    #contacto h2 { margin: 0 0 12px; }
+    #contacto .contact-details { position: relative; z-index: 1; grid-column: 1 / -1; margin-top: 0; gap: 8px 24px; }
+    #talkButton[hidden] { display: none; }
     .contact-quote { min-width: 0; }
     .quote-options { min-width: 0; padding: 0; margin: 0 0 22px; border: 0; }
     .quote-options legend, .contact-quote > label { display: block; padding: 0; margin-bottom: 10px; font-weight: 700; }
@@ -1530,7 +1534,6 @@ SOFTWARE.
   <div class="contact-copy">
     <h2 id="contact-title">Cotiza por WhatsApp</h2>
     <p>Elige un servicio y escribe tu @ o el nombre de tu negocio. El mensaje ya va listo.</p>
-    <div class="contact-details"><a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a><span>San Cristóbal, Venezuela</span></div>
   </div>
   <form class="contact-quote" id="cotizar" hidden>
     <fieldset class="quote-options">
@@ -1546,6 +1549,7 @@ SOFTWARE.
     <input class="quote-business" id="quote-business" name="business" type="text" maxlength="80" required>
     <button class="btn quote-submit" type="submit">Enviar y cotizar por WhatsApp →</button>
   </form>
+    <div class="contact-details"><a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a><span>San Cristóbal, Venezuela</span></div>
   <noscript><a class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20servicio%20para%20mi%20negocio.">Cotizar por WhatsApp</a></noscript>
 </section>
   </main>
@@ -1664,6 +1668,12 @@ SOFTWARE.
       window.location.assign(waBase + encodeURIComponent(message));
     });
     quoteForm.hidden = false;
+    if ('IntersectionObserver' in window) {
+      const quoteObserver = new IntersectionObserver(([entry]) => {
+        talkButton.hidden = entry.isIntersecting;
+      });
+      quoteObserver.observe(quoteForm);
+    }
     document.querySelectorAll('.reveal').forEach(element => {
       if (element.matches('.service,.plan,.web-card,.one-off,.editing-card,.case-card')) element.classList.add('is-visible');
       else element.style.transitionDelay = '0ms';
