@@ -1182,7 +1182,11 @@ SOFTWARE.
   .branding-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(24px, 5vw, 56px); border: 1px solid #806793; border-radius: 24px; background: linear-gradient(125deg, #352541, #201925 78%); }
   .branding-panel .eyebrow { color: #e3c9f9; }
   .branding-panel h2 { max-width: 16ch; font-size: clamp(32px, 5vw, 54px); line-height: 1.04; }
-  .branding-panel p { margin: 16px 0 22px; color: #e9dfee; }
+  .branding-panel p { margin: 16px 0; color: #e9dfee; }
+  .branding-panel dl { margin: 20px 0 24px; }
+  .branding-panel dt { font-weight: 700; }
+  .branding-panel dd { margin: 4px 0 14px; color: #e9dfee; }
+  .branding-panel h3 { margin: 0 0 12px; font-size: 24px; }
   .branding-panel ul { margin: 0; padding-left: 1.25rem; }
   .branding-panel li + li { margin-top: 12px; }
   @media(max-width: 760px) { .branding-panel { grid-template-columns: 1fr; } }
@@ -1368,18 +1372,27 @@ SOFTWARE.
     </section>
 
 <section class="section branding-section" id="objetivo-marca" aria-labelledby="branding-title">
-  <div class="section-inner branding-panel reveal">
+  <div class="section-inner branding-panel">
     <div>
       <span class="eyebrow">Branding</span>
-      <h2 id="branding-title">Una marca que tus clientes reconozcan.</h2>
-      <p>Si vas a lanzar tu negocio o tu imagen ya no está a la altura de lo que haces, te ayudamos a definir qué te distingue, cómo lo cuentas y cómo se ve tu marca.</p>
-      <a class="btn" data-wa-service="branding" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20la%20identidad%20de%20mi%20marca.%20Les%20cuento%20en%20qu%C3%A9%20etapa%20est%C3%A1%20mi%20negocio." target="_blank" rel="noopener noreferrer">Quiero definir mi marca</a>
+      <h2 id="branding-title">Crea o renueva tu marca</h2>
+      <dl>
+        <dt>Vas a lanzar tu negocio</dt>
+        <dd>Define qué te distingue, cómo lo cuentas y cómo se ve tu marca desde el primer día.</dd>
+        <dt>Tu negocio creció</dt>
+        <dd>Pon tu imagen a la altura de lo que vendes antes de invertir en atraer más clientes.</dd>
+      </dl>
+      <a class="btn" data-wa-service="branding" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20proyecto%20de%20branding.%20%C2%BFPodemos%20hablar%20sobre%20la%20identidad%20de%20mi%20negocio%3F" target="_blank" rel="noopener noreferrer">Cotizar mi proyecto de branding</a>
     </div>
-    <ul aria-label="Qué incluye el proyecto de branding">
-      <li><strong>Posicionamiento y tono de voz</strong> para explicar qué ofreces y por qué elegirte.</li>
-      <li><strong>Identidad visual</strong> con logotipo, colores y tipografías.</li>
-      <li><strong>Manual de marca</strong> con pautas y aplicaciones para usar la identidad de forma consistente.</li>
-    </ul>
+    <div>
+      <h3>Qué te llevas</h3>
+      <ul>
+        <li><strong>Posicionamiento y tono de voz</strong> para explicar qué ofreces y por qué elegirte.</li>
+        <li><strong>Identidad visual</strong> con logotipo, colores y tipografías.</li>
+        <li><strong>Manual de marca</strong> para llevar la misma identidad a redes, web, empaques o piezas impresas.</li>
+      </ul>
+      <p>Cotizamos la identidad como un proyecto único.</p>
+    </div>
   </div>
 </section>
 
