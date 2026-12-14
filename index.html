@@ -930,7 +930,7 @@
     .process-grid h3 { font-size:28px; letter-spacing:-.03em; line-height:1.1; margin:16px 0; }
     .process-grid p { margin:0; font-size:16px; }
     #talkButton { min-height:44px; bottom:max(16px,env(safe-area-inset-bottom)); right:max(16px,env(safe-area-inset-right)); transition:opacity .16s; }
-    #talkButton.is-obstructing { visibility:hidden; opacity:0; pointer-events:none; }
+    #talkButton { visibility:visible; opacity:1; pointer-events:auto; z-index:80; }
     a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #ad7bd3; outline-offset:4px; }
     @media(max-width:700px) {
       .monthly-options, .one-off, .process-grid { grid-template-columns:1fr; }
@@ -1248,7 +1248,7 @@ SOFTWARE.
     .project-grid .case-card .case-content { overflow-wrap:anywhere; }
     .project-grid .case-card .case-content::after { pointer-events:none; }
     .project-grid .case-card .case-buy { max-width:100%; white-space:normal; }
-    #talkButton.is-obstructing { transition:none; }
+    .site-footer { padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px)); }
 </style>
 </head>
 
@@ -1598,31 +1598,6 @@ SOFTWARE.
       window.dlaTrackWhatsApp?.('flotante');
     window.open(waBase + waGeneric, '_blank', 'noopener,noreferrer');
     });
-    let floatFrame = false, revealFloatTimer = 0;
-    function setFloatingBlocked(blocked) {
-      talkButton.classList.toggle('is-obstructing',blocked);
-      talkButton.tabIndex=blocked?-1:0;
-      talkButton.setAttribute('aria-hidden',String(blocked));
-    }
-    function placeFloatingCTA() {
-      floatFrame=false;
-      const r=talkButton.getBoundingClientRect();
-      const collision=[...document.querySelectorAll('main a, main button, main summary, .project-control, footer a, footer button')].some(el=>{
-        if(el.closest('[inert],[hidden],[aria-hidden="true"]'))return false;
-        const css=getComputedStyle(el);
-        if(css.visibility==='hidden'||css.display==='none'||Number(css.opacity)===0)return false;
-        const b=el.getBoundingClientRect();
-        return b.width>0&&b.height>0&&b.left<r.right+4&&b.right>r.left-4&&b.top<r.bottom+4&&b.bottom>r.top-4;
-      });
-      clearTimeout(revealFloatTimer);
-      if(collision||nav.classList.contains('open'))setFloatingBlocked(true);
-      else if(talkButton.classList.contains('is-obstructing'))revealFloatTimer=setTimeout(()=>setFloatingBlocked(false),160);
-    }
-    function queueFloatingCTA(){if(!floatFrame){floatFrame=true;requestAnimationFrame(placeFloatingCTA);}}
-    addEventListener('scroll',queueFloatingCTA,{passive:true});
-    addEventListener('resize',queueFloatingCTA);
-    document.addEventListener('click',queueFloatingCTA);
-    addEventListener('load',queueFloatingCTA);
     document.querySelectorAll('.reveal').forEach(element => {
       if (element.matches('.service,.plan,.web-card,.one-off,.editing-card,.case-card')) element.classList.add('is-visible');
       else element.style.transitionDelay = '0ms';
