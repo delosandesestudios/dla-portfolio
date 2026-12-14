@@ -66,13 +66,15 @@
     const panel = document.getElementById('preferencias-analitica');
     const settings = document.getElementById('analytics-settings');
     if (!panel || !settings) return;
-    function show() { panel.hidden = false; }
+    function show() { panel.hidden = false; settings.setAttribute('aria-expanded','true'); }
     function choose(value) {
       const wasStarted = started;
       choice = value;
       let saved = false;
       try { localStorage.setItem(key,value); saved = true; } catch (_) {}
       panel.hidden = true;
+      settings.setAttribute('aria-expanded','false');
+      settings.focus();
       if (value === 'yes') start();
       else {
         window['ga-disable-' + id] = true;
@@ -84,6 +86,7 @@
     panel.querySelector('[data-analytics="yes"]').addEventListener('click',()=>choose('yes'));
     panel.querySelector('[data-analytics="no"]').addEventListener('click',()=>choose('no'));
     if (!choice || location.hash === '#preferencias-analitica') show();
+    if (location.hash === '#preferencias-analitica') requestAnimationFrame(()=>panel.scrollIntoView({block:'nearest'}));
     if (choice === 'yes') start();
     else if (choice === 'no') clearAnalyticsCookies();
   }
@@ -1231,13 +1234,13 @@ SOFTWARE.
 .capture-flow span { margin-top:6px; }
 @media(max-width:850px){.capture-flow{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:420px){.capture-flow{grid-template-columns:1fr;gap:4px;}}
-.analytics-choice { position:fixed; z-index:1001; inset:auto 12px 12px 12px; width:fit-content; max-width:calc(100% - 24px); margin:0 auto; display:flex; align-items:center; gap:12px; padding:9px 12px; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:12px; box-shadow:0 6px 20px rgba(11,11,11,.12); font-size:12px; }
+.analytics-choice { position:static; width:100%; max-width:680px; margin:0 auto; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; padding:8px 0; font-size:12px; scroll-margin-top:100px; }
 .analytics-choice[hidden]{display:none;}
-.analytics-choice p{margin:0;max-width:420px;}
-.analytics-choice a{text-decoration:underline;}
-.analytics-actions{display:flex;flex-wrap:wrap;gap:6px;}
-.analytics-actions button{min-height:44px;padding:6px 10px;cursor:pointer;border:1px solid currentColor;border-radius:8px;background:var(--paper);color:var(--ink);white-space:nowrap;}
-@media(max-width:600px){.analytics-choice{flex-direction:column;align-items:stretch;gap:4px;padding:8px 10px;}.analytics-actions button{flex:1;}}
+.analytics-choice p{margin:0;max-width:420px;line-height:1.5;}
+.analytics-choice a{text-decoration:underline;text-underline-offset:3px;}
+.analytics-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.analytics-actions button{min-height:44px;padding:6px 10px;cursor:pointer;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;white-space:normal;}
+@media(max-width:600px){.analytics-choice{flex-direction:column;align-items:center;gap:6px;text-align:center;}.analytics-actions{width:100%;justify-content:center;}.analytics-actions button{flex:1;}}
 </style>
 </head>
 
@@ -1526,12 +1529,13 @@ SOFTWARE.
       <nav class="footer-legal" aria-label="Legal">
         <a href="/privacidad.html">Política de privacidad</a>
         <a href="/terminos.html">Términos y condiciones</a>
-        <a href="/cookies.html">Política de cookies</a><a href="#preferencias-analitica" id="analytics-settings">Preferencias de analítica</a>
+        <a href="/cookies.html">Política de cookies</a><a href="#preferencias-analitica" id="analytics-settings" aria-controls="preferencias-analitica" aria-expanded="false">Preferencias de analítica</a>
       </nav>
+      <aside id="preferencias-analitica" class="analytics-choice" hidden aria-label="Preferencias de analítica"><p>¿Nos permites medir las visitas para mejorar el sitio? <a href="/cookies.html">Más información</a>.</p><div class="analytics-actions"><button type="button" data-analytics="yes">Aceptar</button><button type="button" data-analytics="no">Rechazar</button></div></aside>
     </div>
   </footer>
 
-  <aside id="preferencias-analitica" class="analytics-choice" hidden aria-label="Preferencias de analítica"><p>¿Nos permites medir las visitas para mejorar el sitio? <a href="/cookies.html">Más información</a>.</p><div class="analytics-actions"><button type="button" data-analytics="yes">Aceptar</button><button type="button" data-analytics="no">Rechazar</button></div></aside>
+  
   <!-- Cotización directa por WhatsApp. -->
   <button class="float float-talk uiverse-wa" id="talkButton" type="button"><span class="uiverse-label">Cotizar por WhatsApp</span><span class="hoverEffect" aria-hidden="true"><span></span></span></button>
 
@@ -1554,7 +1558,8 @@ SOFTWARE.
       }
     }, { passive: true });
 
-    const savedTheme = localStorage.getItem('dla-theme');
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('dla-theme'); } catch (_) {}
     if (savedTheme === 'dark') document.body.classList.add('dark-mode');
     function updateThemeToggle() {
       const dark = document.body.classList.contains('dark-mode');
@@ -1564,7 +1569,7 @@ SOFTWARE.
     updateThemeToggle();
     themeToggle.addEventListener('change', () => {
       const dark = document.body.classList.toggle('dark-mode');
-      localStorage.setItem('dla-theme', dark ? 'dark' : 'light');
+      try { localStorage.setItem('dla-theme', dark ? 'dark' : 'light'); } catch (_) {}
       updateThemeToggle();
     });
 
@@ -1618,7 +1623,7 @@ SOFTWARE.
         if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
       });
     }), { rootMargin: '-35% 0px -55% 0px' });
-    ['servicios', 'portafolio', 'proceso', 'como-trabajamos', 'content-kit', 'web', 'contacto'].forEach(id => { const section = document.getElementById(id); if (section) currentSection.observe(section); });
+    ['servicios', 'portafolio', 'proceso', 'como-trabajamos', 'web', 'contacto'].forEach(id => { const section = document.getElementById(id); if (section) currentSection.observe(section); });
 
     const projectGrid = document.querySelector('.project-grid');
     const projectCards = [...document.querySelectorAll('.project-grid .case-card')];
