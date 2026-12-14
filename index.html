@@ -486,7 +486,6 @@
     .contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(45px, 8vw, 110px); background: linear-gradient(180deg, #0b0b0b 0, rgba(11,11,11,0) 140px), linear-gradient(160deg, #0b0b0b 0%, #181322 55%, #101318 100%); color: var(--cream); }
     .contact h2 { margin: 16px 0 22px; font-size: clamp(55px, 7vw, 102px); line-height: .95; }
     .contact-copy > p { max-width: 390px; color: #c8bddf; font-size: 13px; line-height: 1.65; }
-    .contact-details { display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: 35px; color: var(--lilac); font-family: 'League Spartan', sans-serif; font-size: 13px; font-weight: 700; }
     .form { display: grid; gap: 18px; }
     .form label { display: grid; gap: 8px; color: #cfc2e4; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
     .form input, .form textarea, .form select { width: 100%; border: 0; border-bottom: 1px solid #5a4b70; border-radius: 0; outline: 0; padding: 12px 0; background: transparent; color: var(--cream); }
@@ -690,7 +689,6 @@
     .plan:not(.featured) h3 { color: var(--cream); }
     .testimonials .services-lede { margin-bottom: 36px; }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .contact-details a { color: var(--lilac); text-decoration: none; font-family: 'League Spartan', sans-serif; font-size: 13px; font-weight: 700; }
     .quick-modal-panel { width: min(560px, 100%); }
     .quick-form textarea { min-height: 84px; }
     .quick-form .btn { width: max-content; }
@@ -699,7 +697,7 @@
     .consent input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--lilac); }
     .consent a { color: inherit; }
     .quick-form .consent { color: #c8bddf; }
-    .site-footer { display: block; background: var(--ink-soft); color: var(--cream); }
+    .site-footer { display: block; border-top: 1px solid rgba(255,235,201,.18); background: var(--ink-soft); color: var(--cream); }
     /* Footer estilo TWOHY: collage disperso + banda oscura */
     .footer-collage { position: relative; height: clamp(340px, 42vw, 540px); overflow: hidden; }
     .footer-collage .strip { position: absolute; top: -8%; height: 116%; overflow: hidden; }
@@ -725,10 +723,6 @@
     @keyframes badge-spin { to { transform: rotate(360deg); } }
     .fband-mail { color: var(--lilac); font-size: 13px; font-weight: 700; letter-spacing: .05em; text-decoration: underline; text-underline-offset: 4px; }
     .fband-copy { color: #9d92ab; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
-    .pre-footer .footer-cta { justify-self: end; display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); }
-    .pre-footer .footer-cta-text { font-size: clamp(44px, 7.5vw, 118px); text-align: right; }
-    .pre-footer .footer-cta-arrow { display: grid; place-items: center; width: clamp(80px, 9vw, 130px); aspect-ratio: 1; border: 2.5px solid rgba(255,235,201,.75); border-radius: 50%; background: transparent; color: var(--cream); font-size: clamp(28px, 3.4vw, 52px); transition: transform .35s var(--ease), background .35s ease, color .35s ease; }
-    .pre-footer .footer-cta:hover .footer-cta-arrow { background: var(--cream); color: var(--ink-soft); transform: translateX(6px); }
     .footer-legal-row { border-top: 1px solid rgba(255,235,201,.14); margin: 26px clamp(20px, 5vw, 72px) 0; padding: 22px 0 28px; display: grid; gap: 12px; justify-items: center; }
     @media (max-width: 700px) {
       .section { padding-top: 34px; padding-bottom: 34px; }
@@ -736,15 +730,10 @@
       .projects, .plans { padding-bottom: 22px; }
       .hero { min-height: 78svh; }
     }
-    @media (max-width: 700px) { .footer-collage { height: 300px; } .strip-a { left: 2%; width: 31%; } .strip-b { left: 34.5%; width: 31%; } .strip-c { left: 67%; width: 31%; } .strip-set { gap: 10px; padding-bottom: 10px; } .fband { grid-template-columns: 1fr; } .pre-footer .footer-cta { justify-self: start; } .pre-footer .footer-cta-text { text-align: left; } }
+    @media (max-width: 700px) { .footer-collage { height: 300px; } .strip-a { left: 2%; width: 31%; } .strip-b { left: 34.5%; width: 31%; } .strip-c { left: 67%; width: 31%; } .strip-set { gap: 10px; padding-bottom: 10px; } .fband { grid-template-columns: 1fr; } }
     .footer-main { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 54px clamp(20px, 5vw, 72px) 30px; }
     .footer-left { display: grid; gap: 14px; justify-items: start; text-align: left; }
-    .footer-cta { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 26px); justify-self: end; text-decoration: none; }
-    .footer-cta-text { font-family: 'League Spartan', Arial, sans-serif; font-size: clamp(40px, 5.2vw, 78px); font-weight: 900; line-height: .86; letter-spacing: -.05em; color: var(--cream); }
-    .footer-cta-text em { color: var(--lilac); }
-    .footer-cta-arrow { display: grid; flex: 0 0 auto; place-items: center; width: clamp(60px, 7vw, 92px); aspect-ratio: 1; border-radius: 50%; background: var(--lilac); color: var(--ink); font-size: clamp(24px, 3vw, 34px); transition: transform .35s var(--ease); }
-    .footer-cta:hover .footer-cta-arrow, .footer-cta:focus-visible .footer-cta-arrow { transform: rotate(-10deg) scale(1.08); }
-    @media (max-width: 700px) { .footer-main { grid-template-columns: 1fr; } .footer-cta { justify-self: start; } }
+    @media (max-width: 700px) { .footer-main { grid-template-columns: 1fr; } }
     .footer-brand-row { display: flex; gap: 12px; align-items: center; }
     .footer-logo-mark { display: block; } .footer-logo-mark img { display: block; height: 44px; width: auto; }
     .footer-brand-row strong { display: block; font-size: 15px; }
@@ -798,7 +787,6 @@
     .contact-copy, .contact-quote { position: relative; z-index: 1; }
     #contacto { gap: 24px clamp(32px, 6vw, 88px); padding-block: clamp(34px, 5vw, 64px); }
     #contacto h2 { margin: 0 0 12px; }
-    #contacto .contact-details { position: relative; z-index: 1; grid-column: 1 / -1; margin-top: 0; gap: 8px 24px; }
     #talkButton[hidden] { display: none; }
     .contact-quote { min-width: 0; }
     .quote-options { min-width: 0; padding: 0; margin: 0 0 22px; border: 0; }
@@ -811,7 +799,8 @@
     .quote-chip input:checked + span { background: #ebd9ff; border-color: #ebd9ff; color: #271733; }
     .quote-chip input:focus-visible + span, .quote-business:focus-visible, .quote-submit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .quote-business { display: block; box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #b7a8c5; border-radius: 8px; background: #21192a; color: #fff; font: inherit; font-size: 16px; }
-    .contact-quote .quote-submit { max-width: 100%; margin-top: 16px; white-space: normal; text-align: left; cursor: pointer; }
+    #contacto .quote-submit { width: 100%; min-height: 54px; justify-content: center; margin-top: 16px; padding: 12px 16px; border-color: #f9e6c4; border-radius: 8px; background: #f9e6c4; color: #271733; font-size: 16px; white-space: normal; text-align: center; cursor: pointer; }
+    #contacto .quote-submit:hover { background: #fff1d9; }
     .float-talk { min-height: 44px; }
     .hero h1 { font-size: clamp(48px, 6.6vw, 88px); }
     .hero h1 em { white-space: normal; }
@@ -829,7 +818,6 @@
       .services .service-grid { grid-template-columns: 1fr; }
       .contact { padding-top: 64px; padding-bottom: 96px; }
       .contact h2 { font-size: 48px; }
-      .contact-details a { overflow-wrap: anywhere; }
       .float-talk { font-size: 12px; }
     }
     /* Legibilidad comercial: solo texto y CTA; sin mover ni editar carruseles. */
@@ -1067,18 +1055,8 @@
     @media(max-width:700px) { .services h2 { font-size: clamp(22px, 8vw, 44px); } }
     @media (prefers-reduced-motion: reduce) { .testimonial .reviews .wa-msg, .testimonial .reviews .review-quote { animation: none; } }
 
-    /* CTA compacto y proporcionado en contacto y pie de página. */
-    .contact h2, .pre-footer .footer-cta-text { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; }
-    .contact h2 em, .pre-footer .footer-cta-text em { display: block; font-size: 1.1em; line-height: 1; margin-top: -.5rem; }
-    @media (max-width:700px) { .pre-footer .footer-cta-text { font-size: clamp(1.75rem, 8vw, 2.5rem); } }
-    /* La flecha no modifica dimensiones ni mueve el texto al interactuar. */
-    .pre-footer .footer-cta-arrow { flex: 0 0 auto; box-sizing: border-box; margin: 0; transition: transform .3s ease, background-color .3s ease, color .3s ease; }
-    .pre-footer .footer-cta:hover .footer-cta-arrow, .pre-footer .footer-cta:focus-visible .footer-cta-arrow { transform: translateX(8px); }
+    .contact h2 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; }
 
-    /* Pre-footer independiente y pie con contactos sin duplicar. */
-    .pre-footer { background: var(--ink-soft); color: var(--cream); padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 72px); border-bottom: 1px solid rgba(255,235,201,.14); }
-    .pre-footer .footer-cta { width: min(100%, 1000px); margin: 0 auto; justify-content: space-between; }
-    .pre-footer .footer-cta-text { text-align: left; }
     .site-footer .fband { max-width: 1144px; margin: 0 auto; grid-template-columns: 1fr auto; align-items: center; }
     .site-footer .footer-data { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 13px; }
     .site-footer .footer-data a { overflow-wrap: anywhere; }
@@ -1086,8 +1064,6 @@
     .site-footer .footer-legal { justify-content: center; gap: 1.5rem; }
     @media (max-width:700px) {
       .site-footer .fband { grid-template-columns: 1fr; gap: 28px; }
-      .pre-footer .footer-cta { gap: 12px; }
-      .pre-footer .footer-cta-arrow { width: clamp(60px, 17vw, 80px); }
     }
 
 </style>
@@ -1207,7 +1183,7 @@ SOFTWARE.
     .project-grid .case-card .case-content { overflow-wrap:anywhere; }
     .project-grid .case-card .case-content::after { pointer-events:none; }
     .project-grid .case-card .case-buy { max-width:100%; white-space:normal; }
-    .site-footer { padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px)); }
+    .site-footer { padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
 </style>
 </head>
 
@@ -1486,7 +1462,7 @@ SOFTWARE.
   <div class="aurora aurora--noche" aria-hidden="true"></div>
   <div class="contact-copy">
     <h2 id="contact-title">Cotiza por WhatsApp</h2>
-    <p>Elige un servicio y escribe tu @ o el nombre de tu negocio. El mensaje ya va listo.</p>
+    <p>Elige el servicio y deja tu @ o el nombre de tu negocio. Abrimos el chat con el mensaje listo.</p>
   </div>
   <form class="contact-quote" id="cotizar" hidden>
     <fieldset class="quote-options">
@@ -1502,18 +1478,10 @@ SOFTWARE.
     <input class="quote-business" id="quote-business" name="business" type="text" maxlength="80" required>
     <button class="btn quote-submit" type="submit">Enviar y cotizar por WhatsApp →</button>
   </form>
-    <div class="contact-details"><a href="mailto:delosandesestudio@gmail.com">delosandesestudio@gmail.com</a><span>San Cristóbal, Venezuela</span></div>
   <noscript><a class="btn" href="https://wa.me/584247817241?text=Hola%2C%20DLA.%20Quiero%20cotizar%20un%20servicio%20para%20mi%20negocio.">Cotizar por WhatsApp</a></noscript>
 </section>
   </main>
 
-
-  <section class="pre-footer" aria-label="Cotizar un proyecto">
-    <a class="footer-cta" href="#contacto">
-      <span class="footer-cta-text">Cotizar un<em>proyecto</em></span>
-      <span class="footer-cta-arrow" aria-hidden="true">→</span>
-    </a>
-  </section>
 
   <footer class="site-footer">
     <div class="fband">
@@ -1599,10 +1567,10 @@ SOFTWARE.
     const quoteForm = document.getElementById('cotizar');
     const quoteBusiness = document.getElementById('quote-business');
     const quoteRequests = new Map([
-      ['redes', 'delegar la gestión de mis redes'],
-      ['ads', 'atraer clientes con anuncios en Meta'],
-      ['web', 'crear una web, un menú digital o un catálogo'],
-      ['branding', 'definir la identidad de mi marca']
+      ['redes', 'gestión de redes'],
+      ['ads', 'anuncios en Meta'],
+      ['web', 'una web, menú o catálogo'],
+      ['branding', 'branding']
     ]);
 
     quoteBusiness.addEventListener('input', () => quoteBusiness.setCustomValidity(''));
@@ -1616,16 +1584,22 @@ SOFTWARE.
         return;
       }
       if (!request) return;
-      const message = `Hola, DLA. Quiero cotizar un servicio para ${business}. Me interesa ${request}.`;
+      const message = `Hola, DLA. Quiero cotizar ${request} para ${business}.`;
       window.dlaTrackWhatsApp?.('contacto');
       window.location.assign(waBase + encodeURIComponent(message));
     });
     quoteForm.hidden = false;
     if ('IntersectionObserver' in window) {
-      const quoteObserver = new IntersectionObserver(([entry]) => {
-        talkButton.hidden = entry.isIntersecting;
+      const visibleSections = new Set();
+      const closingObserver = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) visibleSections.add(target);
+          else visibleSections.delete(target);
+        }
+        talkButton.hidden = visibleSections.size > 0;
       });
-      quoteObserver.observe(quoteForm);
+      closingObserver.observe(document.getElementById('contacto'));
+      closingObserver.observe(document.querySelector('.site-footer'));
     }
     document.querySelectorAll('.reveal').forEach(element => {
       if (element.matches('.service,.plan,.web-card,.one-off,.editing-card,.case-card')) element.classList.add('is-visible');
